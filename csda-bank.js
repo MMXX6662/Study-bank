@@ -2700,3 +2700,70 @@ window.csdaQuestions = [
     "explanation": "插件模式以稳定的核心系统为基础，对外提供明确的扩展接口。专门功能通过插件接入核心，而不必直接修改核心内部代码，从而提升系统的可扩展性和可维护性。"
   }
 ];
+
+window.csdaQuestions.push(
+  {
+    id: "csda-3-choice-51",
+    course: "csda",
+    group: 3,
+    number: 51,
+    type: "choice",
+    prompt: "Which statement describes a tradeoff of the client-server pattern?\n哪项陈述描述了客户端—服务器模式的权衡？",
+    options: [
+      "Clients must always depend directly on one another",
+      "Shared servers cannot become bottlenecks",
+      "Network communication removes the need for security controls",
+      "Stateful sessions can make scaling and failover more difficult"
+    ],
+    answer: ["D"],
+    explanation: "客户端—服务器模式能够集中管理服务和资源，但有状态会话（Stateful sessions）会使客户端依赖特定服务器保存的会话状态，从而增加系统扩展（Scaling）和故障转移（Failover）的难度。"
+  },
+  {
+    id: "csda-3-choice-52",
+    course: "csda",
+    group: 3,
+    number: 52,
+    type: "choice",
+    prompt: "Which pattern places alternative algorithms behind a common interface?\n哪种模式将不同的可替换算法封装在一个共同接口之后？",
+    options: [
+      "Client-server",
+      "Intercepting filter",
+      "Strategy",
+      "Active redundancy"
+    ],
+    answer: ["C"],
+    explanation: "策略模式（Strategy Pattern）将不同算法封装为独立的实现，并提供统一的接口，使系统能够在不修改调用方代码的情况下切换算法，从而降低耦合，提高可修改性和灵活性。"
+  },
+  {
+    id: "csda-3-choice-53",
+    course: "csda",
+    group: 3,
+    number: 53,
+    type: "choice",
+    prompt: "Which question helps determine whether a change mechanism is worth creating?\n哪个问题有助于判断是否值得建立一个变更机制？",
+    options: [
+      "Will the expected savings from repeated changes justify its initial cost?",
+      "Can the mechanism support every imaginable future requirement?",
+      "Will the mechanism eliminate the need for regression testing?",
+      "Can every architectural decision be postponed indefinitely?"
+    ],
+    answer: ["A"],
+    explanation: "建立变更机制（Change mechanism）需要一定的初始设计和开发成本，但可以降低未来重复修改的成本。如果预期节省的成本能够抵消初始投入，则该变更机制值得建立。因此，需要综合考虑变更频率、初始成本和长期收益，避免过度设计。"
+  },
+  {
+    id: "csda-3-choice-54",
+    course: "csda",
+    group: 3,
+    number: 54,
+    type: "choice",
+    prompt: "What does testability describe?\n可测试性描述的是什么？",
+    options: [
+      "The ease with which testing can expose software faults",
+      "The guarantee that software contains no defects",
+      "The number of classes in an application",
+      "The speed at which a system processes requests"
+    ],
+    answer: ["A"],
+    explanation: "可测试性（Testability）描述通过测试发现软件缺陷的难易程度。提高可控制性（Controllability）和可观察性（Observability），有助于控制测试输入、检查系统状态和验证执行结果，从而更容易发现软件缺陷。可测试性高并不意味着软件不存在缺陷。"
+  }
+);
