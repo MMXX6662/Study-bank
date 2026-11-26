@@ -900,6 +900,96 @@ window.csdaQuestions = [
     "explanation": "在组件-连接件文档中，port（端口）是组件与外部交互的接口点，组件通过它提供服务或请求服务。端口属于组件边界的一部分，并不是完整的 connector。"
   },
   {
+    "id": "csda-1-choice-51",
+    "course": "csda",
+    "group": 1,
+    "number": 51,
+    "type": "choice",
+    "prompt": "What is the purpose of a context diagram?",
+    "options": [
+      "To show the system boundary and its external users, systems, and dependencies",
+      "To show every class method",
+      "To list all test cases",
+      "To replace the deployment view"
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "Context diagram（上下文图）用于展示系统边界、外部用户、外部系统及其依赖关系，帮助利益相关者理解系统的范围及其与外部环境的联系。"
+  },
+  {
+    "id": "csda-1-choice-52",
+    "course": "csda",
+    "group": 1,
+    "number": 52,
+    "type": "choice",
+    "prompt": "How should architecture documentation be maintained?",
+    "options": [
+      "As a living knowledge asset that is reviewed and updated when the architecture changes",
+      "As a paper document that is never revised",
+      "As one diagram for every stakeholder",
+      "As source code without explanations or rationale"
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "架构文档应作为持续维护的知识资产，在架构发生变化时进行审查和更新，确保文档与实际架构保持一致。"
+  },
+  {
+    "id": "csda-1-choice-53",
+    "course": "csda",
+    "group": 1,
+    "number": 53,
+    "type": "choice",
+    "prompt": "Which item is not a core purpose of architecture documentation?",
+    "options": [
+      "Educating people about the system",
+      "Supporting stakeholder communication",
+      "Automatically generating all implementation code",
+      "Supporting analysis and diagnosis"
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": "架构文档的核心目的包括帮助人员理解系统、支持利益相关者沟通以及支持分析和诊断。自动生成全部实现代码并不是架构文档的核心目的。"
+  },
+  {
+    "id": "csda-1-choice-54",
+    "course": "csda",
+    "group": 1,
+    "number": 54,
+    "type": "choice",
+    "prompt": "Which diagram is well suited to showing workflow, decisions, branching, and concurrent activities?",
+    "options": [
+      "Activity diagram",
+      "Implementation view",
+      "Context diagram",
+      "Class diagram"
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "Activity diagram（活动图）适合描述工作流程、决策、条件分支以及并发活动。类图主要描述静态结构，上下文图主要描述系统边界及外部关系。"
+  },
+  {
+    "id": "csda-1-choice-55",
+    "course": "csda",
+    "group": 1,
+    "number": 55,
+    "type": "choice",
+    "prompt": "What should determine which views are included in architecture documentation?",
+    "options": [
+      "Stakeholder concerns and the questions the documentation must answer",
+      "The maximum number of available diagram types",
+      "The architect's favorite notation",
+      "The number of pages in the template"
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "架构视图的选择应由利益相关者的关注点以及文档需要回答的问题决定，而不是由图表数量、架构师的个人偏好或文档篇幅决定。"
+  },
+  {
     "id": "csda-2-choice-1",
     "course": "csda",
     "group": 2,
@@ -1800,6 +1890,96 @@ window.csdaQuestions = [
     "explanation": "Observability（可观测性）指通过输出、状态、日志或数据等信息了解系统内部行为；检查执行结果和最终数据库状态体现了可观测性。"
   },
   {
+    "id": "csda-2-choice-51",
+    "course": "csda",
+    "group": 2,
+    "number": 51,
+    "type": "choice",
+    "prompt": "Why can good average latency still hide a performance problem?",
+    "options": [
+      "Some slow responses may exceed the required response-time limit",
+      "Average latency measures only database storage capacity",
+      "Good average latency guarantees that every request meets its deadline",
+      "Average latency automatically excludes unsuccessful requests"
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "平均延迟可能掩盖少数响应速度非常慢的请求。即使平均响应时间满足要求，部分请求仍可能超过规定的响应时间限制，因此还需要结合 P95、P99 等尾部延迟指标进行评价。"
+  },
+  {
+    "id": "csda-2-choice-52",
+    "course": "csda",
+    "group": 2,
+    "number": 52,
+    "type": "choice",
+    "prompt": "What does jitter describe?",
+    "options": [
+      "The number of requests completed",
+      "The proportion of database connections in use",
+      "The maximum permitted queue length",
+      "Variation in response time"
+    ],
+    "answer": [
+      "D"
+    ],
+    "explanation": "Jitter（抖动）描述响应时间的变化程度。响应时间波动越大，说明系统响应的稳定性越差。平均响应时间较短并不代表抖动较小。"
+  },
+  {
+    "id": "csda-2-choice-53",
+    "course": "csda",
+    "group": 2,
+    "number": 53,
+    "type": "choice",
+    "prompt": "What does the principle of least privilege require?",
+    "options": [
+      "Granting only the minimum permissions needed for an action",
+      "Giving every authenticated user administrative access",
+      "Using the same account for all application roles",
+      "Allowing unrestricted access within the internal network"
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "Least privilege（最小权限原则）要求仅授予用户、进程或组件完成指定操作所必需的最低权限，从而减少未经授权的操作和潜在安全风险。"
+  },
+  {
+    "id": "csda-2-choice-54",
+    "course": "csda",
+    "group": 2,
+    "number": 54,
+    "type": "choice",
+    "prompt": "Which statement accurately describes a caching tradeoff?",
+    "options": [
+      "Caching always guarantees current information",
+      "Caching removes the need for database access controls",
+      "Caching can reduce latency but introduces stale-data and invalidation concerns",
+      "Caching increases the accuracy of every performance measurement"
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": "Caching（缓存）能够降低响应延迟和后端负载，但可能引入陈旧数据（Stale data）和缓存失效（Invalidation）问题，体现了性能与数据一致性之间的权衡。"
+  },
+  {
+    "id": "csda-2-choice-55",
+    "course": "csda",
+    "group": 2,
+    "number": 55,
+    "type": "choice",
+    "prompt": "What is the purpose of threat modelling?",
+    "options": [
+      "To list only faults that have already occurred",
+      "To identify assets, possible attacks, entry points and suitable controls",
+      "To replace authentication with performance monitoring",
+      "To guarantee that no security incident can occur"
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "Threat modelling（威胁建模）用于识别系统资产、潜在攻击、攻击入口以及适当的安全控制措施，从而在架构设计阶段提前发现并处理安全风险。"
+  },
+  {
     "id": "csda-3-choice-1",
     "course": "csda",
     "group": 3,
@@ -2698,72 +2878,77 @@ window.csdaQuestions = [
       "C"
     ],
     "explanation": "插件模式以稳定的核心系统为基础，对外提供明确的扩展接口。专门功能通过插件接入核心，而不必直接修改核心内部代码，从而提升系统的可扩展性和可维护性。"
-  }
-];
-
-window.csdaQuestions.push(
+  },
   {
-    id: "csda-3-choice-51",
-    course: "csda",
-    group: 3,
-    number: 51,
-    type: "choice",
-    prompt: "Which statement describes a tradeoff of the client-server pattern?\n哪项陈述描述了客户端—服务器模式的权衡？",
-    options: [
+    "id": "csda-3-choice-51",
+    "course": "csda",
+    "group": 3,
+    "number": 51,
+    "type": "choice",
+    "prompt": "Which statement describes a tradeoff of the client-server pattern?\n哪项陈述描述了客户端—服务器模式的权衡？",
+    "options": [
       "Clients must always depend directly on one another",
       "Shared servers cannot become bottlenecks",
       "Network communication removes the need for security controls",
       "Stateful sessions can make scaling and failover more difficult"
     ],
-    answer: ["D"],
-    explanation: "客户端—服务器模式能够集中管理服务和资源，但有状态会话（Stateful sessions）会使客户端依赖特定服务器保存的会话状态，从而增加系统扩展（Scaling）和故障转移（Failover）的难度。"
+    "answer": [
+      "D"
+    ],
+    "explanation": "客户端—服务器模式能够集中管理服务和资源，但有状态会话（Stateful sessions）会使客户端依赖特定服务器保存的会话状态，从而增加系统扩展（Scaling）和故障转移（Failover）的难度。"
   },
   {
-    id: "csda-3-choice-52",
-    course: "csda",
-    group: 3,
-    number: 52,
-    type: "choice",
-    prompt: "Which pattern places alternative algorithms behind a common interface?\n哪种模式将不同的可替换算法封装在一个共同接口之后？",
-    options: [
+    "id": "csda-3-choice-52",
+    "course": "csda",
+    "group": 3,
+    "number": 52,
+    "type": "choice",
+    "prompt": "Which pattern places alternative algorithms behind a common interface?\n哪种模式将不同的可替换算法封装在一个共同接口之后？",
+    "options": [
       "Client-server",
       "Intercepting filter",
       "Strategy",
       "Active redundancy"
     ],
-    answer: ["C"],
-    explanation: "策略模式（Strategy Pattern）将不同算法封装为独立的实现，并提供统一的接口，使系统能够在不修改调用方代码的情况下切换算法，从而降低耦合，提高可修改性和灵活性。"
+    "answer": [
+      "C"
+    ],
+    "explanation": "策略模式（Strategy Pattern）将不同算法封装为独立的实现，并提供统一的接口，使系统能够在不修改调用方代码的情况下切换算法，从而降低耦合，提高可修改性和灵活性。"
   },
   {
-    id: "csda-3-choice-53",
-    course: "csda",
-    group: 3,
-    number: 53,
-    type: "choice",
-    prompt: "Which question helps determine whether a change mechanism is worth creating?\n哪个问题有助于判断是否值得建立一个变更机制？",
-    options: [
+    "id": "csda-3-choice-53",
+    "course": "csda",
+    "group": 3,
+    "number": 53,
+    "type": "choice",
+    "prompt": "Which question helps determine whether a change mechanism is worth creating?\n哪个问题有助于判断是否值得建立一个变更机制？",
+    "options": [
       "Will the expected savings from repeated changes justify its initial cost?",
       "Can the mechanism support every imaginable future requirement?",
       "Will the mechanism eliminate the need for regression testing?",
       "Can every architectural decision be postponed indefinitely?"
     ],
-    answer: ["A"],
-    explanation: "建立变更机制（Change mechanism）需要一定的初始设计和开发成本，但可以降低未来重复修改的成本。如果预期节省的成本能够抵消初始投入，则该变更机制值得建立。因此，需要综合考虑变更频率、初始成本和长期收益，避免过度设计。"
+    "answer": [
+      "A"
+    ],
+    "explanation": "建立变更机制（Change mechanism）需要一定的初始设计和开发成本，但可以降低未来重复修改的成本。如果预期节省的成本能够抵消初始投入，则该变更机制值得建立。因此，需要综合考虑变更频率、初始成本和长期收益，避免过度设计。"
   },
   {
-    id: "csda-3-choice-54",
-    course: "csda",
-    group: 3,
-    number: 54,
-    type: "choice",
-    prompt: "What does testability describe?\n可测试性描述的是什么？",
-    options: [
+    "id": "csda-3-choice-54",
+    "course": "csda",
+    "group": 3,
+    "number": 54,
+    "type": "choice",
+    "prompt": "What does testability describe?\n可测试性描述的是什么？",
+    "options": [
       "The ease with which testing can expose software faults",
       "The guarantee that software contains no defects",
       "The number of classes in an application",
       "The speed at which a system processes requests"
     ],
-    answer: ["A"],
-    explanation: "可测试性（Testability）描述通过测试发现软件缺陷的难易程度。提高可控制性（Controllability）和可观察性（Observability），有助于控制测试输入、检查系统状态和验证执行结果，从而更容易发现软件缺陷。可测试性高并不意味着软件不存在缺陷。"
+    "answer": [
+      "A"
+    ],
+    "explanation": "可测试性（Testability）描述通过测试发现软件缺陷的难易程度。提高可控制性（Controllability）和可观察性（Observability），有助于控制测试输入、检查系统状态和验证执行结果，从而更容易发现软件缺陷。可测试性高并不意味着软件不存在缺陷。"
   }
-);
+];
