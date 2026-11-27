@@ -5,8 +5,8 @@ window.studyQuestions = [
     "group": 1,
     "number": 1,
     "type": "choice",
-    "prompt": "What is the entry-point code in a Spring Boot application's main class?",
-    "explanation": "Spring Boot 应用通常通过主启动类中的 SpringApplication.run(DemoApplication.class, args) 启动。该方法会创建并刷新 Spring 应用上下文、加载配置并启动应用所需组件。其他选项分别是退出 JVM、直接启动 Tomcat 或执行操作系统命令，都不是 Spring Boot 标准启动入口。",
+    "prompt": "Spring Boot 应用启动类中，作为应用入口的代码是？",
+    "explanation": "Spring Boot 通常在启动类的 main 方法中调用 SpringApplication.run()，以启动 Spring 容器并完成应用上下文初始化。",
     "options": [
       "System.exit(0)",
       "new Tomcat().start()",
@@ -23,8 +23,8 @@ window.studyQuestions = [
     "group": 1,
     "number": 2,
     "type": "choice",
-    "prompt": "Which annotation should be used to map HTTP GET requests to /greeting to the greeting() method?",
-    "explanation": "@GetMapping 是用于处理 HTTP GET 请求的组合注解。将它标注在方法上并指定 /greeting，即可把 GET /greeting 映射到 greeting() 方法。@PostMapping 对应 POST 请求；@ResponseBody 控制返回值写入响应体；@Service 用于标识业务层组件。",
+    "prompt": "将 HTTP GET 请求 /greeting 映射到 greeting() 方法，应使用哪个注解？",
+    "explanation": "@GetMapping 用于把指定路径的 HTTP GET 请求映射到控制器方法；@PostMapping 对应 POST 请求。",
     "options": [
       "@ResponseBody",
       "@Service",
@@ -41,13 +41,13 @@ window.studyQuestions = [
     "group": 1,
     "number": 3,
     "type": "choice",
-    "prompt": "What is the main characteristic of the @RestController annotation?",
-    "explanation": "@RestController 可以理解为 @Controller 与 @ResponseBody 的组合。控制器方法的返回值会写入 HTTP 响应体；返回 Java 对象时，Spring MVC 会通过 HttpMessageConverter（通常由 Jackson 提供 JSON 转换能力）将对象序列化为 JSON。它不是视图控制器，也不是 @Service 的别名。",
+    "prompt": "@RestController 注解的特点是？",
+    "explanation": "@RestController 相当于 @Controller 与 @ResponseBody 的组合。方法返回值写入响应体，返回 Java 对象时通常由 Jackson 等消息转换器序列化为 JSON。",
     "options": [
-      "Method return values are written directly to the response body, and returned objects are automatically converted to JSON.",
-      "Method return values are interpreted as view names.",
-      "It can only be applied to methods.",
-      "It is an alias for @Service."
+      "方法返回值直接写入响应体，返回对象会自动转为 JSON",
+      "方法返回值会被解析为视图页面名称",
+      "只能标注在方法上",
+      "是 @Service 注解的别名"
     ],
     "answer": [
       "A"
@@ -59,13 +59,13 @@ window.studyQuestions = [
     "group": 1,
     "number": 4,
     "type": "choice",
-    "prompt": "Where is application.properties located by default in a Spring Boot project?",
-    "explanation": "Maven 项目中，application.properties 通常放在 src/main/resources 下。构建后该目录中的资源会进入 classpath，Spring Boot 因而能够加载配置文件。实际项目也可以使用 application.yml 或外部配置文件。",
+    "prompt": "Spring Boot 项目的全局配置文件 application.properties 默认位于？",
+    "explanation": "Maven 项目中，application.properties 或 application.yml 通常放在 src/main/resources，构建后进入 classpath 供 Spring Boot 加载。",
     "options": [
-      "The project root directory",
+      "项目根目录",
       "src/main/resources",
       "src/main/java",
-      "The META-INF directory"
+      "META-INF 目录"
     ],
     "answer": [
       "B"
@@ -77,8 +77,8 @@ window.studyQuestions = [
     "group": 1,
     "number": 5,
     "type": "choice",
-    "prompt": "In the standard Maven directory layout, where should Java source files be placed?",
-    "explanation": "Maven 标准目录中，src/main/java 存放应用主代码；src/main/resources 存放配置文件和其他资源；src/test/java 存放测试代码。",
+    "prompt": "Maven 标准目录结构中，Java 源代码应存放在？",
+    "explanation": "Maven 标准目录中，src/main/java 存放主代码；src/main/resources 存放主资源；src/test/java 存放测试代码。",
     "options": [
       "src/main/java",
       "src/main/resources",
@@ -95,13 +95,13 @@ window.studyQuestions = [
     "group": 1,
     "number": 6,
     "type": "choice",
-    "prompt": "Which official tool is recommended by Spring Boot for initializing a project?",
-    "explanation": "Spring Initializr 是 Spring 官方提供的项目初始化工具，可以选择 Spring Boot 版本、项目语言、构建工具及 Starter 依赖，并生成基础项目结构。",
+    "prompt": "Spring Boot 官方推荐的项目初始化工具是？",
+    "explanation": "Spring Initializr 是 Spring 官方项目初始化工具，可选择 Boot 版本、语言、构建工具和依赖并生成项目骨架。",
     "options": [
       "Spring Initializr",
       "Git",
-      "Manually creating the directory structure",
-      "The Maven Archetype Plugin"
+      "手动创建目录结构",
+      "Maven archetype 插件"
     ],
     "answer": [
       "A"
@@ -113,8 +113,8 @@ window.studyQuestions = [
     "group": 1,
     "number": 7,
     "type": "choice",
-    "prompt": "Which software must be installed and configured before installing Maven?",
-    "explanation": "Maven 运行在 Java 环境中，因此需要先安装并正确配置 JDK（包括 JAVA_HOME 等环境变量）。Tomcat、MySQL 和 IntelliJ IDEA 都不是 Maven 运行的必要前置条件。",
+    "prompt": "安装 Maven 之前，必须先安装并配置好的软件是？",
+    "explanation": "Maven 运行在 Java 环境中，因此需要先安装 JDK，并确保 Java 环境变量或命令可用。",
     "options": [
       "Tomcat",
       "MySQL",
@@ -131,13 +131,13 @@ window.studyQuestions = [
     "group": 1,
     "number": 8,
     "type": "choice",
-    "prompt": "When the startup console displays \"Tomcat started on port 8080\", what does 8080 represent?",
-    "explanation": "Spring Boot Web 应用通常使用内嵌 Tomcat，默认监听端口为 8080。浏览器访问时通常使用 http://localhost:8080；可通过 server.port 修改端口。HTTPS 默认端口通常为 443，而不是 8080。",
+    "prompt": "Spring Boot 应用启动成功时，控制台输出“Tomcat started on port 8080”，其中 8080 是？",
+    "explanation": "Spring Boot Web 应用通常使用内嵌 Tomcat，默认 HTTP 监听端口为 8080，可通过 server.port 修改。",
     "options": [
-      "The default port of the database service",
-      "The default port of HTTPS",
-      "A randomly assigned temporary port",
-      "The default listening port of the embedded Tomcat server"
+      "数据库服务的默认端口",
+      "HTTPS 协议的默认端口",
+      "随机分配的临时端口",
+      "内嵌 Tomcat 的默认监听端口"
     ],
     "answer": [
       "D"
@@ -149,13 +149,13 @@ window.studyQuestions = [
     "group": 1,
     "number": 9,
     "type": "choice",
-    "prompt": "Which statement about Spring Boot auto-configuration is correct?",
-    "explanation": "自动配置会根据 classpath 中的依赖、已有 Bean、配置属性以及条件注解等信息，按条件创建并注册合适的 Bean，从而减少手工配置。它不仅适用于数据库，也适用于 Web、缓存、消息等多种功能。",
+    "prompt": "关于 Spring Boot 的自动配置，下列说法正确的是？",
+    "explanation": "Spring Boot 根据 classpath 依赖、已有 Bean 和配置属性等条件，自动配置相应组件并注册到 Spring 容器；自动配置并非只针对数据库。",
     "options": [
-      "Developers must manually register every Bean using XML.",
-      "After dependencies are added, Spring Boot can automatically configure required Beans and register them in the application context.",
-      "Auto-configuration generates new Java source files.",
-      "Auto-configuration only works for database features."
+      "需要开发者手写 XML 逐个注册 Bean",
+      "加入依赖后，Spring Boot 自动创建所需 Bean 并注入容器",
+      "自动配置会生成新的 Java 源代码文件",
+      "自动配置只对数据库功能有效"
     ],
     "answer": [
       "B"
@@ -167,13 +167,13 @@ window.studyQuestions = [
     "group": 1,
     "number": 10,
     "type": "choice",
-    "prompt": "What is the naming convention for official Spring Boot Starter dependencies?",
-    "explanation": "官方 Starter 通常采用 spring-boot-starter-功能名 的命名方式，例如 spring-boot-starter-web、spring-boot-starter-test。Starter 将一组常用依赖整合起来，便于快速引入某类功能。",
+    "prompt": "Spring Boot 官方 Starter 的命名规律是？",
+    "explanation": "官方 Starter 通常采用 spring-boot-starter-功能名 的命名形式，例如 spring-boot-starter-web。",
     "options": [
-      "spring-boot-feature-starter",
-      "spring-boot-starter-feature",
-      "starter-spring-boot-feature",
-      "feature-spring-boot-starter"
+      "spring-boot-功能名-starter",
+      "spring-boot-starter-功能名",
+      "starter-spring-boot-功能名",
+      "功能名-spring-boot-starter"
     ],
     "answer": [
       "B"
@@ -185,13 +185,13 @@ window.studyQuestions = [
     "group": 1,
     "number": 11,
     "type": "choice",
-    "prompt": "Which libraries are brought in by spring-boot-starter-web?",
-    "explanation": "spring-boot-starter-web 面向 Web/MVC 开发，通常引入 Spring MVC、内嵌 Servlet 容器（默认通常为 Tomcat）以及 Jackson 等 JSON 处理依赖。JPA、测试框架和消息中间件分别属于其他依赖组合。",
+    "prompt": "引入 spring-boot-starter-web 后，它会自动带入哪些库？",
+    "explanation": "spring-boot-starter-web 面向 Spring MVC Web 应用，通常引入 Spring MVC、内嵌 Servlet 容器（默认通常为 Tomcat）以及 Jackson 等 JSON 处理依赖。",
     "options": [
-      "JPA, Hibernate, and the MySQL driver",
-      "Spring MVC, embedded Tomcat, and Jackson",
-      "JUnit, Mockito, and Hamcrest",
-      "Kafka, RabbitMQ, and Redis"
+      "JPA、Hibernate、MySQL 驱动",
+      "Spring MVC、内嵌 Tomcat、Jackson",
+      "JUnit、Mockito、Hamcrest",
+      "Kafka、RabbitMQ、Redis"
     ],
     "answer": [
       "B"
@@ -203,8 +203,8 @@ window.studyQuestions = [
     "group": 1,
     "number": 12,
     "type": "choice",
-    "prompt": "What is the default packaging format of a Spring Boot application that can be run directly with java -jar?",
-    "explanation": "Spring Boot 应用通常打包为可执行 JAR，其中可以包含应用类、依赖库以及启动所需信息，因此可使用 java -jar application.jar 运行。WAR 也可用于特定部署场景，但不是默认形式。",
+    "prompt": "Spring Boot 应用默认打包为哪种形式，可直接用 java -jar 命令运行？",
+    "explanation": "Spring Boot 项目通常打包为可执行 JAR，可使用 java -jar 应用名.jar 启动。",
     "options": [
       "WAR",
       "EAR",
@@ -221,8 +221,8 @@ window.studyQuestions = [
     "group": 1,
     "number": 13,
     "type": "choice",
-    "prompt": "Which of the following is NOT one of Spring Boot's default static resource locations?",
-    "explanation": "Spring Boot 默认静态资源位置包括 classpath:/META-INF/resources/、classpath:/resources/、classpath:/static/ 和 classpath:/public/。classpath:/WEB-INF/resources/ 不属于这组默认位置。",
+    "prompt": "下列哪个不是 Spring Boot 定义的静态资源默认位置？",
+    "explanation": "Spring Boot 默认静态资源位置包括 classpath:/META-INF/resources/、classpath:/resources/、classpath:/static/ 和 classpath:/public/；WEB-INF/resources 不在这组默认位置中。",
     "options": [
       "classpath:/META-INF/resources/",
       "classpath:/static/",
@@ -239,13 +239,13 @@ window.studyQuestions = [
     "group": 1,
     "number": 14,
     "type": "choice",
-    "prompt": "Which of the following is NOT one of the commonly listed four core Spring Boot features?",
-    "explanation": "Spring Boot 的核心特性常概括为 Starter 依赖、自动配置、Actuator 监控以及 Spring Boot CLI。Security Management（安全管理）不是这组核心特性的组成项；Spring Security 是可集成的安全框架。",
+    "prompt": "下列哪一项不属于 Spring Boot 的四大核心特性？",
+    "explanation": "按题目采用的课程分类，Starter 依赖、自动配置、Actuator 等属于 Spring Boot 典型核心特性；安全管理不是该分类中的一项。",
     "options": [
-      "Starter Dependencies",
-      "Auto-configuration",
-      "Security Management",
-      "Actuator"
+      "启动依赖项（Starter Dependencies）",
+      "自动配置（Automatic Configuration）",
+      "安全管理（Security Management）",
+      "Actuator 监控"
     ],
     "answer": [
       "C"
@@ -257,13 +257,13 @@ window.studyQuestions = [
     "group": 1,
     "number": 15,
     "type": "choice",
-    "prompt": "Before Spring Boot was introduced, what were two major pain points in Spring development?",
-    "explanation": "传统 Spring 项目常需要较多 XML 或显式配置，配置较为繁重；同时依赖版本和依赖关系管理也较复杂。Spring Boot 通过自动配置和 Starter 依赖等方式降低了这些开发成本。",
+    "prompt": "在 Spring Boot 出现之前，Spring 开发的两大痛点是什么？",
+    "explanation": "传统 Spring 项目常需较多繁琐配置，依赖版本和依赖关系管理也较复杂。Spring Boot 通过自动配置和 Starter 降低这些成本。",
     "options": [
-      "Slow runtime performance and high memory usage",
-      "No database support and no Web development support",
-      "Complex syntax and difficult debugging",
-      "Heavyweight configuration and complicated dependency management"
+      "运行速度慢；内存占用大",
+      "不支持数据库；不支持 Web 开发",
+      "语法复杂；调试困难",
+      "配置是重量级的；依赖管理是棘手的"
     ],
     "answer": [
       "D"
@@ -275,13 +275,13 @@ window.studyQuestions = [
     "group": 1,
     "number": 16,
     "type": "choice",
-    "prompt": "Which two major techniques does the Spring Framework use to enable enterprise development with simple Java objects (POJOs)?",
-    "explanation": "Spring 的两项重要能力是依赖注入（DI/IoC）和面向切面编程（AOP）。DI 将对象依赖交由容器管理；AOP 将日志、事务、安全等横切关注点从业务逻辑中分离。",
+    "prompt": "Spring 框架通过哪两大手段，用简单 Java 对象（POJO）实现企业级开发？",
+    "explanation": "依赖注入（DI）由容器管理对象及其依赖；面向切面编程（AOP）将日志、事务、安全等横切关注点与业务逻辑分离。",
     "options": [
-      "XML configuration and code generation",
-      "Multithreading and reflection",
-      "Dependency Injection and Aspect-Oriented Programming",
-      "Serialization and deserialization"
+      "XML 配置与代码生成",
+      "多线程与反射",
+      "依赖注入与面向切面编程",
+      "序列化与反序列化"
     ],
     "answer": [
       "C"
@@ -293,13 +293,13 @@ window.studyQuestions = [
     "group": 1,
     "number": 17,
     "type": "choice",
-    "prompt": "What is the primary goal of Spring Boot?",
-    "explanation": "Spring Boot 的目标是简化 Spring 应用的创建、配置和部署，通过自动配置、Starter、内嵌服务器等能力提供开箱即用的开发体验。它并不取代 Java，也不直接以提升数据库执行速度为目标。",
+    "prompt": "Spring Boot 的核心目标是什么？",
+    "explanation": "Spring Boot 旨在简化 Spring 应用创建、配置和部署，通过 Starter、自动配置和内嵌服务器减少样板配置。",
     "options": [
-      "To make developers write more XML configuration",
-      "To simplify Spring application development and provide an out-of-the-box experience",
-      "To replace the Java language",
-      "To increase database execution speed"
+      "让开发者编写更多 XML 配置",
+      "简化 Spring 应用开发，提供开箱即用的体验",
+      "取代 Java 语言",
+      "提高数据库的运行速度"
     ],
     "answer": [
       "B"
@@ -311,8 +311,8 @@ window.studyQuestions = [
     "group": 1,
     "number": 18,
     "type": "choice",
-    "prompt": "In Spring Boot 3.x, which classpath file lists candidate auto-configuration classes?",
-    "explanation": "Spring Boot 3.x 使用 META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports 文件列出自动配置候选类。不能把旧版本中 spring.factories 的相关加载方式直接当作 3.x 自动配置候选清单的标准方式。",
+    "prompt": "Spring Boot 3.x 通过 classpath 中的哪个文件加载候选自动配置类？",
+    "explanation": "Spring Boot 3.x 使用 META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports 列出自动配置候选类；较早版本曾使用 spring.factories 中的 EnableAutoConfiguration 项。",
     "options": [
       "META-INF/spring.factories",
       "META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports",
@@ -329,13 +329,13 @@ window.studyQuestions = [
     "group": 1,
     "number": 19,
     "type": "choice",
-    "prompt": "When injecting a property with @Value(\"${app.page-size:20}\"), what does the value 20 after the colon mean?",
-    "explanation": "@Value 表达式中的冒号用于指定默认值。若配置中没有 app.page-size，则注入 20；若配置中存在该属性，则优先使用实际配置值。",
+    "prompt": "使用 @Value(\"${app.page-size:20}\") 注入属性时，冒号后的 20 表示？",
+    "explanation": "${属性名:默认值} 是属性占位符语法。如果 app.page-size 未配置，则注入默认值 20；如果已配置，则使用配置值。",
     "options": [
-      "The default value used when the property is not defined",
-      "The property value is multiplied by 20",
-      "The value is written in hexadecimal",
-      "The twentieth matching property is injected"
+      "属性不存在时使用的默认值",
+      "将属性值乘以 20",
+      "十六进制数值表示",
+      "注入第 20 个匹配项"
     ],
     "answer": [
       "A"
@@ -347,8 +347,8 @@ window.studyQuestions = [
     "group": 1,
     "number": 20,
     "type": "choice",
-    "prompt": "Given server.port=8082 and server.servlet.context-path=/demo1, what is the application's base URL?",
-    "explanation": "server.port 用于设置服务器监听端口，server.servlet.context-path 用于设置应用上下文路径。因此应用的基础访问地址为 http://localhost:8082/demo1，具体接口还需在其后追加路径。",
+    "prompt": "配置 server.port=8082 和 server.servlet.context-path=/demo1 后，应用的访问地址是？",
+    "explanation": "server.port 指定监听端口，server.servlet.context-path 指定应用上下文路径，因此应用根路径为 http://localhost:8082/demo1。",
     "options": [
       "http://localhost:8080",
       "http://localhost:8082/demo1",
@@ -365,13 +365,13 @@ window.studyQuestions = [
     "group": 1,
     "number": 21,
     "type": "choice",
-    "prompt": "When the same property is configured in multiple sources, which source has the highest precedence among the following Spring Boot external configuration sources?",
-    "explanation": "在题目给出的来源中，命令行参数优先级最高，其次通常是操作系统环境变量、配置文件和代码默认值。因而启动时传入 --server.port=8083 可以覆盖较低优先级来源中的端口配置。",
+    "prompt": "同一属性在多个来源设置时，Spring Boot 外化配置中优先级最高的是？",
+    "explanation": "在题目列出的配置来源中，命令行参数优先级最高，其次通常是环境变量、配置文件和代码默认值。",
     "options": [
       "application.properties",
-      "A default value in the code",
-      "Operating system environment variables",
-      "Command-line arguments (for example, --server.port=8083)"
+      "代码中的默认值",
+      "操作系统环境变量",
+      "命令行参数（如 --server.port=8083）"
     ],
     "answer": [
       "D"
@@ -383,13 +383,13 @@ window.studyQuestions = [
     "group": 1,
     "number": 22,
     "type": "choice",
-    "prompt": "What is the default scope of a Spring Bean?",
-    "explanation": "Spring Bean 默认作用域为 singleton，即同一个 IoC 容器中该 Bean 通常只有一个共享实例。它不是整个 JVM 全局唯一；prototype 则是在容器每次按需获取时创建新实例。",
+    "prompt": "Spring Bean 的默认作用域是？",
+    "explanation": "Spring Bean 默认作用域为 singleton，即同一个 Spring IoC 容器中，一个 Bean 定义通常对应一个共享实例；并非整个 JVM 全局唯一。",
     "options": [
-      "prototype (a new instance is created for each request from the container)",
+      "prototype（每次获取都创建新实例）",
       "request",
       "session",
-      "singleton (one shared instance in the container)"
+      "singleton（容器中只有一个共享实例）"
     ],
     "answer": [
       "D"
@@ -401,13 +401,13 @@ window.studyQuestions = [
     "group": 1,
     "number": 23,
     "type": "choice",
-    "prompt": "Which dependency injection method is officially recommended by Spring?",
-    "explanation": "Spring 官方更推荐构造器注入，尤其适用于必需依赖。它有利于保证对象创建时依赖完整、支持不可变字段，也便于单元测试。字段注入虽然简洁，但不利于显式表达依赖和独立测试。",
+    "prompt": "Spring 官方推荐的依赖注入方式是？",
+    "explanation": "构造器注入能明确声明必需依赖，使对象创建时处于完整状态，也便于测试和使用 final 字段。",
     "options": [
-      "Field injection",
-      "Constructor injection",
-      "Setter injection",
-      "Direct assignment to static variables"
+      "字段注入",
+      "构造器注入",
+      "Setter 注入",
+      "静态变量直接赋值"
     ],
     "answer": [
       "B"
@@ -419,13 +419,13 @@ window.studyQuestions = [
     "group": 1,
     "number": 24,
     "type": "choice",
-    "prompt": "What does the Negative matches section in the auto-configuration report indicate?",
-    "explanation": "Negative matches 表示某项自动配置的条件没有满足，因此该自动配置没有生效或被跳过。它本身不代表应用启动失败，也不一定意味着配置文件有错误。",
+    "prompt": "自动配置报告中 Negative matches 部分表示？",
+    "explanation": "Negative matches 表示自动配置候选项的某些条件未满足，因此没有应用；它本身不代表应用启动失败。",
     "options": [
-      "An auto-configuration class was skipped because its conditions were not met.",
-      "An auto-configuration class was successfully applied.",
-      "The application failed to start.",
-      "The configuration file contains a syntax error."
+      "该自动配置类因条件不成立而被跳过",
+      "该自动配置类已成功生效",
+      "应用启动失败",
+      "配置文件存在语法错误"
     ],
     "answer": [
       "A"
@@ -437,13 +437,13 @@ window.studyQuestions = [
     "group": 1,
     "number": 25,
     "type": "choice",
-    "prompt": "What is the effect of setting debug=true in application.properties?",
-    "explanation": "设置 debug=true 会让 Spring Boot 在启动过程中输出条件评估报告，帮助开发者查看自动配置为何匹配或未匹配。它不等同于开启远程调试，也不等同于开启 SQL 日志或将所有日志调整为 TRACE。",
+    "prompt": "在 application.properties 中设置 debug=true 的作用是？",
+    "explanation": "debug=true 会启用 Spring Boot 自动配置条件评估报告的输出，帮助查看哪些自动配置匹配或未匹配；它不等同于远程调试或打印所有 SQL。",
     "options": [
-      "It enables a remote debugging port.",
-      "It prints all SQL statements.",
-      "It prints the CONDITIONS EVALUATION REPORT to the console during startup.",
-      "It lowers the logging level to TRACE."
+      "开启远程调试端口",
+      "打印所有 SQL 语句",
+      "启动时在控制台输出条件评估报告（CONDITIONS EVALUATION REPORT）",
+      "将日志级别降低到 TRACE"
     ],
     "answer": [
       "C"
@@ -455,13 +455,13 @@ window.studyQuestions = [
     "group": 1,
     "number": 26,
     "type": "choice",
-    "prompt": "What is the condition for @ConditionalOnClass to match?",
-    "explanation": "@ConditionalOnClass 用于判断 classpath 中是否存在指定类。常用于某项依赖存在时才启用对应自动配置。其他选项分别对应不同条件判断思路，例如缺少 Bean、Web 应用类型或配置属性条件。",
+    "prompt": "@ConditionalOnClass 注解的生效条件是？",
+    "explanation": "@ConditionalOnClass 用于判断指定类是否存在于应用 classpath 中。条件满足时，相关配置或 Bean 定义才会生效；判断 Bean 是否不存在通常使用 @ConditionalOnMissingBean。",
     "options": [
-      "The specified class is present on the classpath.",
-      "The specified Bean is absent from the container.",
-      "The current application is a Servlet Web application.",
-      "A specified property exists in the configuration file."
+      "classpath 中存在指定的类",
+      "容器中不存在指定 Bean",
+      "当前是 Servlet Web 应用",
+      "配置文件中存在指定属性"
     ],
     "answer": [
       "A"
@@ -473,13 +473,13 @@ window.studyQuestions = [
     "group": 1,
     "number": 27,
     "type": "choice",
-    "prompt": "Which is the correct simplified loading process for auto-configuration?",
-    "explanation": "简化理解：Spring Boot 先加载自动配置候选类，再评估 @Conditional 等条件；条件满足时，相关配置类及其 Bean 定义才会生效并由容器创建、管理。自动配置不是先无条件创建所有 Bean 再删除，也不是由 Tomcat 扫描完成。",
+    "prompt": "自动配置的正确加载流程是？",
+    "explanation": "Spring Boot 先发现自动配置候选类，再根据 @Conditional 等条件判断是否应用配置；条件满足后，配置类中的 Bean 定义进入容器，并由 Spring 容器完成实例化和依赖注入。",
     "options": [
-      "Read the candidate list → evaluate condition annotations → instantiate and register Beans if the conditions match",
-      "Register all Beans first, then remove those that are unnecessary",
-      "Read class names directly from application.properties and instantiate them",
-      "Let the embedded Tomcat scan JAR files to complete the process"
+      "读取候选清单 → 检查条件注解 → 条件成立则实例化并注册 Bean",
+      "先注册所有 Bean，再删除不需要的",
+      "读取 application.properties 中的类名直接实例化",
+      "由内嵌 Tomcat 扫描 jar 包完成"
     ],
     "answer": [
       "A"
@@ -491,13 +491,13 @@ window.studyQuestions = [
     "group": 1,
     "number": 28,
     "type": "choice",
-    "prompt": "What is the default scan scope of @ComponentScan?",
-    "explanation": "@ComponentScan 默认从声明该注解的配置类所在包开始扫描，并包含其子包。因此通常建议把启动类放在项目根包下，以便扫描 Controller、Service、Repository 等组件。",
+    "prompt": "@ComponentScan 默认扫描的范围是？",
+    "explanation": "@SpringBootApplication 包含 @ComponentScan。未显式指定扫描包时，默认从标注启动注解的类所在包开始，扫描该包及其子包中的组件。",
     "options": [
-      "Every class on the entire classpath",
-      "Only JDK classes",
-      "The package containing the main application class and all its subpackages",
-      "Only the src/main/resources directory"
+      "整个 classpath 上的所有类",
+      "只扫描 JDK 的类",
+      "启动类所在包及其所有子包",
+      "只扫描 src/main/resources 目录"
     ],
     "answer": [
       "C"
@@ -509,13 +509,13 @@ window.studyQuestions = [
     "group": 1,
     "number": 29,
     "type": "choice",
-    "prompt": "What is the responsibility of @SpringBootConfiguration?",
-    "explanation": "@SpringBootConfiguration 是 Spring Boot 对 @Configuration 的专门化标记，表明该类是配置类，可通过 Java 配置方式声明 Bean。组件扫描和自动配置分别主要由 @ComponentScan 与 @EnableAutoConfiguration 负责。",
+    "prompt": "@SpringBootConfiguration 注解的职责是？",
+    "explanation": "@SpringBootConfiguration 是 Spring Boot 的配置类标记注解，本质上是 @Configuration 的专用形式，用于表明该类可以声明 Bean 配置。",
     "options": [
-      "To scan components",
-      "To enable auto-configuration",
-      "To mark a configuration class and enable Java-based configuration",
-      "To configure the logging level"
+      "扫描组件",
+      "开启自动配置",
+      "标记配置类，启用 Java 配置",
+      "配置日志级别"
     ],
     "answer": [
       "C"
@@ -527,7 +527,7 @@ window.studyQuestions = [
     "group": 1,
     "number": 30,
     "type": "choice",
-    "prompt": "Which annotation is NOT included in @SpringBootApplication?",
+    "prompt": "下列哪个注解不包含在 @SpringBootApplication 中？",
     "explanation": "@SpringBootApplication 组合了 @SpringBootConfiguration、@EnableAutoConfiguration 和 @ComponentScan。@RestController 是用于定义 REST 控制器的注解，不属于该组合注解。",
     "options": [
       "@SpringBootConfiguration",
@@ -545,13 +545,13 @@ window.studyQuestions = [
     "group": 1,
     "number": 31,
     "type": "choice",
-    "prompt": "Which three annotations are combined in @SpringBootApplication?",
-    "explanation": "@SpringBootApplication 是一个组合注解，包含 @SpringBootConfiguration（配置类标记）、@EnableAutoConfiguration（启用自动配置）和 @ComponentScan（组件扫描），是 Spring Boot 主启动类常用注解。",
+    "prompt": "@SpringBootApplication 组合了哪三个注解？",
+    "explanation": "@SpringBootApplication 是组合注解，核心包含配置类标记、自动配置启用和组件扫描三个部分，分别对应 @SpringBootConfiguration、@EnableAutoConfiguration、@ComponentScan。",
     "options": [
-      "@SpringBootConfiguration, @EnableAutoConfiguration, and @ComponentScan",
-      "@Controller, @Service, and @Repository",
-      "@Autowired, @Value, and @Qualifier",
-      "@Entity, @Table, and @Column"
+      "@SpringBootConfiguration、@EnableAutoConfiguration、@ComponentScan",
+      "@Controller、@Service、@Repository",
+      "@Autowired、@Value、@Qualifier",
+      "@Entity、@Table、@Column"
     ],
     "answer": [
       "A"
@@ -563,8 +563,8 @@ window.studyQuestions = [
     "group": 1,
     "number": 32,
     "type": "choice",
-    "prompt": "Which annotation marks a data access component (DAO) and allows it to be managed by the Spring container?",
-    "explanation": "@Repository 是用于标识数据访问层组件的 stereotype 注解，组件扫描时可将其注册到 Spring 容器。它还可参与持久层异常转换。@Entity 用于标识 JPA 实体；@Bean 用于在配置方法上声明 Bean。",
+    "prompt": "标记数据访问组件（Dao）并交给 Spring 容器管理的注解是？",
+    "explanation": "@Repository 是用于数据访问层的组件注解，标记 DAO 或 Repository 类并使其纳入 Spring 组件扫描和容器管理；它还具有持久化异常转换的语义。",
     "options": [
       "@Repository",
       "@Entity",
@@ -581,13 +581,13 @@ window.studyQuestions = [
     "group": 1,
     "number": 33,
     "type": "choice",
-    "prompt": "Which statement correctly describes the responsibilities of the Controller, Service, and DAO layers?",
-    "explanation": "典型三层架构中，Controller 接收并处理请求入口、组织响应；Service 承载业务规则和业务流程；DAO/Repository 负责数据访问。分层有助于职责清晰、降低耦合并便于维护和测试。",
+    "prompt": "Controller / Service / Dao 三层结构中各层职责正确的是？",
+    "explanation": "Controller 负责接收和响应请求；Service 负责组织业务规则和业务流程；Dao／Repository 负责与数据库等持久化资源交互。",
     "options": [
-      "Controller handles data storage.",
-      "DAO handles business logic.",
-      "Controller handles requests, Service handles business logic, and DAO handles data access.",
-      "All three layers have exactly the same responsibility and exist only for appearance."
+      "Controller 管数据存储",
+      "Dao 层处理业务逻辑",
+      "Controller 接请求，Service 管业务，Dao 管数据访问",
+      "三层职责完全相同，只是为了美观"
     ],
     "answer": [
       "C"
@@ -599,8 +599,8 @@ window.studyQuestions = [
     "group": 1,
     "number": 34,
     "type": "choice",
-    "prompt": "Which REST-style endpoint is most appropriate for \"delete the employee with ID 5\"?",
-    "explanation": "REST 风格通常使用资源路径表示对象、使用 HTTP 方法表达操作。删除员工 5 应使用 DELETE /employee/5。GET 应用于获取资源，不应承担删除等有副作用的操作。",
+    "prompt": "“删除编号 5 的员工”最符合 REST 风格的接口设计是？",
+    "explanation": "REST 风格通常使用资源路径表示对象，以 HTTP 方法表达操作。删除员工 5 对应 DELETE /employee/5，而不是用 GET 请求执行有副作用的删除操作。",
     "options": [
       "GET /employee/delete?id=5",
       "POST /employee/remove/5",
@@ -617,13 +617,13 @@ window.studyQuestions = [
     "group": 1,
     "number": 35,
     "type": "choice",
-    "prompt": "A user double-clicks \"Submit\" on POST /order because of a slow network, and two orders are created. What does this demonstrate?",
-    "explanation": "按照 HTTP 语义，POST 通常不是幂等方法：重复提交可能重复创建资源。实际下单系统可通过幂等键、业务唯一约束、请求去重或状态校验等机制防止重复下单。不能只依赖前端按钮禁用。",
+    "prompt": "电商下单接口 POST /order，用户网络卡顿连点两次“提交”产生两笔订单，这说明？",
+    "explanation": "按照 HTTP 方法语义，POST 通常不具备幂等性：重复提交可能创建多个资源。实际系统可通过幂等键、请求去重、订单状态校验等方式防止重复下单。",
     "options": [
-      "POST is a safe method.",
-      "POST is not idempotent; repeated submissions may create duplicate resources.",
-      "Each account can call POST only once.",
-      "POST is faster than GET."
+      "POST 是安全方法",
+      "POST 不幂等，重复提交会重复创建资源",
+      "POST 每个账号只能调用一次",
+      "POST 比 GET 速度更快"
     ],
     "answer": [
       "B"
@@ -635,8 +635,8 @@ window.studyQuestions = [
     "group": 1,
     "number": 36,
     "type": "choice",
-    "prompt": "Which HTTP method is used to replace an existing resource as a whole?",
-    "explanation": "PUT 通常用于创建或整体替换目标资源的表示，常被视为幂等方法。PATCH 更常用于对资源进行部分更新；GET 用于获取，DELETE 用于删除。",
+    "prompt": "用于整体更新（替换）已有资源的 HTTP 方法是？",
+    "explanation": "PUT 通常用于向指定资源 URI 提交资源的完整表示，以创建或整体替换资源；PATCH 更常用于部分更新。",
     "options": [
       "GET",
       "POST",
@@ -653,13 +653,13 @@ window.studyQuestions = [
     "group": 1,
     "number": 37,
     "type": "choice",
-    "prompt": "What is the Chinese translation of REST?",
-    "explanation": "REST 是 Representational State Transfer 的缩写，中文通常译为“表述性状态转移”。RPC 是远程过程调用，SOAP 是简单对象访问协议，XML 是可扩展标记语言。",
+    "prompt": "REST 的中文含义是？",
+    "explanation": "REST 是 Representational State Transfer 的缩写，中文通常译为“表述性状态转移”，是一种面向资源的架构风格。",
     "options": [
-      "Representational State Transfer",
-      "Remote Procedure Call",
-      "Simple Object Access Protocol",
-      "Extensible Markup Language"
+      "表述性状态转移",
+      "远程过程调用",
+      "简单对象访问协议",
+      "可扩展标记语言"
     ],
     "answer": [
       "A"
@@ -671,8 +671,8 @@ window.studyQuestions = [
     "group": 1,
     "number": 38,
     "type": "choice",
-    "prompt": "Which annotation should be placed on a class to make its exception-handling methods apply across controllers?",
-    "explanation": "@ControllerAdvice 用于定义全局控制器增强，可配合 @ExceptionHandler 统一处理多个 Controller 抛出的异常。若希望全局异常处理方法的返回值默认写入响应体，也常使用 @RestControllerAdvice。",
+    "prompt": "让异常处理方法对所有控制器生效，类上应标注的注解是？",
+    "explanation": "@ControllerAdvice 可集中处理多个控制器抛出的异常，也可用于全局数据绑定和模型增强。若希望异常处理返回值默认写入响应体，常使用 @RestControllerAdvice。",
     "options": [
       "@RestController",
       "@Component",
@@ -689,13 +689,13 @@ window.studyQuestions = [
     "group": 1,
     "number": 39,
     "type": "choice",
-    "prompt": "What does a custom error page named 4xx.html mean?",
-    "explanation": "4xx.html 是按 HTTP 状态码系列定义的错误页，适用于 400 到 499 范围的客户端错误。若同时存在具体状态码页面（如 404.html），通常会优先匹配更具体的页面。",
+    "prompt": "自定义错误页命名为 4xx.html 的含义是？",
+    "explanation": "Spring Boot 支持按 HTTP 状态码系列配置错误页面。4xx.html 用于匹配 4xx 客户端错误系列；也可以针对具体状态码配置如 404.html。",
     "options": [
-      "It matches only the 404 error.",
-      "It represents the fourth error category.",
-      "It is an invalid filename.",
-      "It is used for HTTP error status codes in the 400–499 range."
+      "只匹配 404 一种错误",
+      "表示第 4 种错误类型",
+      "无效的命名方式",
+      "所有 400～499 范围的错误码都显示该页"
     ],
     "answer": [
       "D"
@@ -707,13 +707,13 @@ window.studyQuestions = [
     "group": 1,
     "number": 40,
     "type": "choice",
-    "prompt": "Where can custom Spring Boot error pages be placed?",
-    "explanation": "自定义错误页可以放在 classpath 下的 static/error 或 templates/error 目录中。前者适用于静态错误页面，后者可配合 Thymeleaf 等模板引擎进行动态渲染。",
+    "prompt": "自定义错误页面可放置的位置是？",
+    "explanation": "静态错误页可放在 classpath:/static/error/ 等静态资源目录；使用 Thymeleaf 等模板引擎时，可将错误模板放在 classpath:/templates/error/。",
     "options": [
-      "In the static/error or templates/error directory",
-      "Anywhere in the project root directory",
-      "In any external folder beside the JAR file",
-      "In a database table"
+      "static/error 或 templates/error 目录",
+      "项目根目录任意位置",
+      "jar 包外部任意文件夹",
+      "数据库表中"
     ],
     "answer": [
       "A"
@@ -725,8 +725,8 @@ window.studyQuestions = [
     "group": 1,
     "number": 41,
     "type": "choice",
-    "prompt": "What is the default path used by Spring Boot to handle errors?",
-    "explanation": "Spring Boot 默认错误处理映射路径为 /error。发生错误时，框架会将错误处理交给相应机制，并可结合自定义错误控制器或错误页面展示结果。",
+    "prompt": "Spring Boot 处理所有错误的默认映射路径是？",
+    "explanation": "Spring Boot 默认通过 /error 映射处理错误请求，并由错误处理机制根据状态码、请求类型等生成错误响应或错误页面。",
     "options": [
       "/exception",
       "/fault",
@@ -743,13 +743,13 @@ window.studyQuestions = [
     "group": 1,
     "number": 42,
     "type": "choice",
-    "prompt": "What happens by default when validation with @Valid fails?",
-    "explanation": "当 @RequestBody 参数使用 @Valid 校验失败时，Spring MVC 默认会抛出 MethodArgumentNotValidException，通常返回 HTTP 400 Bad Request，并且不会继续执行该控制器方法体。项目可以通过全局异常处理自定义错误响应格式。",
+    "prompt": "@Valid 校验失败时，Spring Boot 的默认行为是？",
+    "explanation": "在典型的 @RequestBody 参数校验场景中，@Valid 校验失败会抛出 MethodArgumentNotValidException。Spring MVC 默认将其解析为 HTTP 400 Bad Request，控制器方法体不会继续执行。",
     "options": [
-      "Validation silently succeeds and the field remains null.",
-      "HTTP 500 and a stack trace are returned.",
-      "MethodArgumentNotValidException is thrown, the default response is HTTP 400, and the controller method body is not executed.",
-      "The application automatically redirects to the home page."
+      "静默通过，字段保持 null",
+      "返回 HTTP 500 和堆栈信息",
+      "抛 MethodArgumentNotValidException，返回 HTTP 400，方法体不执行",
+      "自动重定向到首页"
     ],
     "answer": [
       "C"
@@ -761,8 +761,8 @@ window.studyQuestions = [
     "group": 1,
     "number": 43,
     "type": "choice",
-    "prompt": "Which annotation validates that a String is not null and contains at least one non-whitespace character?",
-    "explanation": "@NotBlank 要求字符串不为 null，且去除空白后仍有至少一个字符，因此可以拒绝 null、空字符串和纯空白字符串。@NotNull 只检查非 null；@NotEmpty 不允许 null 或长度为 0，但纯空格仍可能通过。",
+    "prompt": "校验“字符串字段非 null 且非纯空白”，应使用哪个注解？",
+    "explanation": "@NotBlank 要求字符串不为 null，并且去除空白后仍有至少一个字符。@NotNull 只检查非 null；@NotEmpty 检查非 null 且长度大于 0，但字符串可以仅包含空格。",
     "options": [
       "@NotNull",
       "@NotEmpty",
@@ -779,8 +779,8 @@ window.studyQuestions = [
     "group": 1,
     "number": 44,
     "type": "choice",
-    "prompt": "Which implementation is commonly used for Jakarta Bean Validation in Spring Boot?",
-    "explanation": "Hibernate Validator 是 Jakarta Bean Validation 规范的常见实现，提供 @NotBlank、@NotNull、@Size 等约束注解的校验能力。Jackson 主要负责 JSON 处理，Logback 负责日志，Tomcat 是 Web 容器。",
+    "prompt": "Spring Boot 中 Bean Validation（Jakarta Bean Validation API）的实现是？",
+    "explanation": "Jakarta Bean Validation 定义校验 API 和规范，Hibernate Validator 是其常用实现。Spring Boot 项目通常通过 spring-boot-starter-validation 引入相关校验能力。",
     "options": [
       "Jackson",
       "Logback",
@@ -797,13 +797,13 @@ window.studyQuestions = [
     "group": 1,
     "number": 45,
     "type": "choice",
-    "prompt": "What is the purpose of the @RequestBody annotation?",
-    "explanation": "@RequestBody 告诉 Spring MVC 从 HTTP 请求体读取数据，并通过 HttpMessageConverter 将其反序列化为方法参数，例如把 JSON 转换为 Java DTO 或集合。它与 @PathVariable、@Transactional 等用途不同。",
+    "prompt": "@RequestBody 注解的作用是？",
+    "explanation": "@RequestBody 表示从 HTTP 请求体读取数据，并通过 HttpMessageConverter 转换为方法参数对象。请求体为 JSON 时，通常由 Jackson 将 JSON 反序列化为 Java 对象或集合。",
     "options": [
-      "To write a method's return value as JSON",
-      "To obtain a parameter from the URL path",
-      "To declare a transaction boundary",
-      "To deserialize JSON in the request body into a Java object or collection"
+      "把方法返回值写为 JSON",
+      "获取 URL 路径中的参数",
+      "声明事务边界",
+      "把请求体中的 JSON 自动反序列化为 Java 对象或集合"
     ],
     "answer": [
       "D"
@@ -815,13 +815,13 @@ window.studyQuestions = [
     "group": 1,
     "number": 46,
     "type": "choice",
-    "prompt": "What is the default JSON processor in a typical Spring Boot Web application?",
-    "explanation": "典型的 Spring Boot Web Starter 默认引入 Jackson，用于 Java 对象与 JSON 之间的序列化和反序列化。若项目调整依赖或消息转换器，也可以使用其他 JSON 实现。",
+    "prompt": "Spring Boot 默认的 JSON 处理器是？",
+    "explanation": "在常见的 Spring Boot Web 自动配置中，Jackson 是默认集成的 JSON 处理库，负责 Java 对象与 JSON 之间的序列化和反序列化。",
     "options": [
       "Gson",
       "Fastjson",
       "Jackson",
-      "JSON-B"
+      "Json-B"
     ],
     "answer": [
       "C"
@@ -833,13 +833,13 @@ window.studyQuestions = [
     "group": 1,
     "number": 47,
     "type": "choice",
-    "prompt": "What is the difference between th:text and th:utext in Thymeleaf?",
-    "explanation": "th:text 会对文本进行 HTML 转义，避免把内容中的标签当作 HTML 执行；th:utext 输出未转义的 HTML，标签会被浏览器解析。对于不可信用户输入应谨慎使用 th:utext，以防 XSS 风险。",
+    "prompt": "th:text 与 th:utext 的区别是？",
+    "explanation": "th:text 会对文本内容进行 HTML 转义，避免内容被当作 HTML 解析；th:utext 输出未转义文本，其中 HTML 标签可能被浏览器解释执行。对不可信内容使用 th:utext 存在 XSS 风险。",
     "options": [
-      "th:text escapes HTML special characters, while th:utext does not (HTML tags are rendered).",
-      "th:utext escapes HTML, while th:text does not.",
-      "They behave exactly the same.",
-      "th:text can only be used with input fields."
+      "th:text 转义 HTML 特殊字符，th:utext 不转义（HTML 标签生效）",
+      "th:utext 转义，th:text 不转义",
+      "两者没有任何区别",
+      "th:text 只能用于输入框"
     ],
     "answer": [
       "A"
@@ -851,13 +851,13 @@ window.studyQuestions = [
     "group": 1,
     "number": 48,
     "type": "choice",
-    "prompt": "If a method in a class annotated with @Controller returns the string \"index\", what does it mean?",
-    "explanation": "在普通 @Controller 中，若方法返回字符串 index，Spring MVC 通常将其解释为视图名，再由视图解析器定位模板，例如 Thymeleaf 项目中的 templates/index.html。若使用 @ResponseBody 或 @RestController，字符串才会作为响应体内容返回。",
+    "prompt": "@Controller 标注的控制器方法返回字符串“index”，其含义是？",
+    "explanation": "在普通 @Controller 方法中，返回字符串通常被视为逻辑视图名。配置 Thymeleaf 后，视图解析器会定位到相应模板，例如 classpath:/templates/index.html。",
     "options": [
-      "The return value is treated as a view name, and the application looks for index.html under the templates directory.",
-      "The value is written directly to the response body.",
-      "The application redirects to the /index path.",
-      "The method returns JSON data."
+      "返回值解析为视图名，到 templates 目录找 index.html",
+      "直接写入响应体",
+      "重定向到 /index 路径",
+      "返回 JSON 数据"
     ],
     "answer": [
       "A"
@@ -869,13 +869,13 @@ window.studyQuestions = [
     "group": 1,
     "number": 49,
     "type": "choice",
-    "prompt": "What does Thymeleaf's \"natural templating\" feature mean?",
-    "explanation": "Thymeleaf 支持自然模板：模板文件即使不经过服务器，也能作为静态原型在浏览器中查看；浏览器通常会忽略 th:* 属性并显示原有 HTML 内容。经过服务器渲染时，Thymeleaf 再根据 th:* 属性动态替换内容。",
+    "prompt": "Thymeleaf“动静结合”特性的含义是？",
+    "explanation": "Thymeleaf 模板通常保留可在浏览器中直接打开的 HTML 原型；浏览器会忽略不认识的 th:* 属性并显示静态内容，服务器端处理模板时再根据模型数据动态替换内容。",
     "options": [
-      "Half of the page is static and half is dynamic.",
-      "A template can be opened as a static prototype in a browser because the browser ignores Thymeleaf attributes, while the server replaces content during rendering.",
-      "Two separate template files must be maintained for front-end and back-end.",
-      "Only purely static pages are supported."
+      "页面一半静态一半动态",
+      "浏览器忽略 th:* 属性照常渲染静态原型，服务器渲染时动态替换内容",
+      "必须维护前后端两套模板文件",
+      "只支持纯静态页面"
     ],
     "answer": [
       "B"
@@ -887,8 +887,8 @@ window.studyQuestions = [
     "group": 1,
     "number": 50,
     "type": "choice",
-    "prompt": "Which template engine is recommended by Spring and has comprehensive auto-configuration support in Spring Boot?",
-    "explanation": "Thymeleaf 与 Spring 集成良好，Spring Boot 提供相应 Starter 和自动配置支持，适合服务端 HTML 模板渲染。",
+    "prompt": "Spring 官方推荐、Spring Boot 提供完善自动配置的模板引擎是？",
+    "explanation": "Thymeleaf 与 Spring MVC 集成较好，Spring Boot 提供相应 Starter 和自动配置，适合服务端 HTML 模板渲染。",
     "options": [
       "JSP",
       "Velocity",
@@ -905,13 +905,13 @@ window.studyQuestions = [
     "group": 2,
     "number": 1,
     "type": "choice",
-    "prompt": "Which is the correct way to implement pagination with PageHelper?",
-    "explanation": "PageHelper.startPage(pageNum, pageSize) 通常应紧挨在目标 Mapper 查询之前。插件拦截随后执行的查询并生成数据库分页 SQL；PageInfo 主要封装分页结果与元信息，不是将全量结果再做内存筛选。",
+    "prompt": "PageHelper 分页的正确用法是？",
+    "explanation": "PageHelper 通常通过 ThreadLocal 保存分页参数，并在后续 SQL 执行时由 MyBatis 插件拦截、改写分页 SQL。因此应在目标查询执行前调用 startPage，紧随其后的第一条查询会应用分页条件。",
     "options": [
-      "Manually write LIMIT and offset calculations in the Mapper XML file.",
-      "Call PageHelper.startPage(pageNum, pageSize) before the query; the immediately following query will be automatically paginated.",
-      "Loop through a List and extract a sublist in the Controller.",
-      "Load the entire table first and use PageInfo to filter the results."
+      "在 Mapper XML 里手写 LIMIT 偏移计算",
+      "查询前调用 PageHelper.startPage(pageNum, pageSize)，紧随其后的第一条查询自动变成分页查询",
+      "在 Controller 里循环截取 List",
+      "把表数据全部查出后用 PageInfo 过滤"
     ],
     "answer": [
       "B"
@@ -923,13 +923,13 @@ window.studyQuestions = [
     "group": 2,
     "number": 2,
     "type": "choice",
-    "prompt": "What should the namespace be in EmployeeMapper.xml, and how is a Mapper method associated with its SQL statement?",
-    "explanation": "MyBatis XML 的 namespace 一般是 Mapper 接口的完整限定名（例如 com.example.mapper.EmployeeMapper）。select/update 等语句的 id 与接口方法名对应，便于 MyBatis 定位映射语句。",
+    "prompt": "Mapper 映射文件 EmployeeMapper.xml 中 namespace 应写什么？接口方法如何与 SQL 绑定？",
+    "explanation": "namespace 应与 Mapper 接口的全限定类名一致；XML 中每条 SQL 的 id 对应接口中的方法名。MyBatis 据此将接口方法调用映射到 XML 中的 SQL 语句。",
     "options": [
-      "Use any string as the namespace; bind SQL by the method's parameter count.",
-      "Use the database URL as the namespace; bind SQL by the return type.",
-      "Use the entity class name as the namespace; bind SQL in annotation order.",
-      "Use the fully qualified name of the Mapper interface as the namespace; match the SQL statement id to the interface method name."
+      "namespace 写任意字符串；按方法参数个数绑定",
+      "namespace 写数据库 URL；按返回类型绑定",
+      "namespace 写实体类名；按注解顺序绑定",
+      "namespace 写 Mapper 接口全限定名；语句 id 与接口方法名一一对应"
     ],
     "answer": [
       "D"
@@ -941,13 +941,13 @@ window.studyQuestions = [
     "group": 2,
     "number": 3,
     "type": "choice",
-    "prompt": "What does @MapperScan(basePackages = \"...mapper\") do?",
-    "explanation": "@MapperScan 负责扫描指定包下的 MyBatis Mapper 接口并注册代理 Bean，之后可使用依赖注入。它不负责建表、生成 XML，也不等于开启事务管理。",
+    "prompt": "@MapperScan(basePackages = \"...mapper\") 的作用是？",
+    "explanation": "@MapperScan 用于指定 Mapper 接口所在的包。Spring Boot 启动时会扫描这些接口并注册相应的 Mapper 代理对象为 Spring Bean，因此可以在 Service 等组件中通过依赖注入使用。",
     "options": [
-      "Automatically generates database tables for Mapper interfaces.",
-      "Automatically creates XML mapping files.",
-      "Enables transaction management.",
-      "Scans the specified packages and registers Mapper interfaces as Spring beans so they can be injected."
+      "为 Mapper 接口自动生成数据库表",
+      "自动生成 XML 映射文件",
+      "开启事务管理",
+      "扫描指定包，把 Mapper 接口注册为 Spring Bean，之后才能注入"
     ],
     "answer": [
       "D"
@@ -959,13 +959,13 @@ window.studyQuestions = [
     "group": 2,
     "number": 4,
     "type": "choice",
-    "prompt": "Which of the following is the standard Java interface for obtaining and managing database connections through a data source?",
-    "explanation": "DataSource 是 JDBC 标准的数据源接口，通过 getConnection() 获取 Connection；它也常用于连接池封装。DriverManager 是类而非接口，EntityManager 则属于 JPA 持久化 API。",
+    "prompt": "Java 中使用数据库连接的标准方式是哪种接口？",
+    "explanation": "DataSource 是 JDBC 提供的标准数据源接口，负责获取数据库连接，通常由连接池实现。DriverManager 也能获取连接，但 DataSource 更适合统一管理连接池和数据库连接资源。",
     "options": [
-      "The java.sql.DriverManager class.",
-      "The javax.sql.DataSource interface.",
-      "The javax.persistence.EntityManager interface.",
-      "The org.springframework.dao.Dao interface."
+      "java.sql.DriverManager 类",
+      "javax.sql.DataSource 接口",
+      "javax.persistence.EntityManager 接口",
+      "org.springframework.dao.Dao 接口"
     ],
     "answer": [
       "B"
@@ -977,13 +977,13 @@ window.studyQuestions = [
     "group": 2,
     "number": 5,
     "type": "choice",
-    "prompt": "In a MyBatis XML mapping file, resultType is set to \"employee\". Which configuration allows this short type alias to be resolved?",
-    "explanation": "通过 mybatis.type-aliases-package 指定实体扫描包，可自动为 Employee 等类型注册简短别名。驼峰配置只影响列名与属性名的匹配，不负责类型别名注册。",
+    "prompt": "XML 中 resultType=\"employee\" 这种短别名能被解析，依赖的配置是？",
+    "explanation": "mybatis.type-aliases-package 用于指定实体类所在的包。MyBatis 扫描该包后，可以使用类名（通常不区分大小写）作为类型别名，例如在 resultType 中写 employee，而不必写完整类名。",
     "options": [
-      "mybatis.type-aliases-package, which specifies packages to scan for entity aliases.",
-      "server.servlet.context-path.",
-      "spring.datasource.type.",
-      "mybatis.configuration.map-underscore-to-camel-case."
+      "mybatis.type-aliases-package 指定实体别名扫描包",
+      "server.servlet.context-path",
+      "spring.datasource.type",
+      "mybatis.configuration.map-underscore-to-camel-case"
     ],
     "answer": [
       "A"
@@ -995,13 +995,13 @@ window.studyQuestions = [
     "group": 2,
     "number": 6,
     "type": "choice",
-    "prompt": "An employee table has columns last_name and d_id, while the entity has properties lastName and dId. Which setting enables automatic mapping?",
-    "explanation": "开启 map-underscore-to-camel-case 后，MyBatis 可以把 last_name 对应到 lastName、d_id 对应到 dId。该功能仅按命名规则匹配，特殊字段仍可能需要显式 resultMap。",
+    "prompt": "employee 表的列名是 last_name、d_id，实体属性是 lastName、dId，哪个配置能自动完成映射？",
+    "explanation": "map-underscore-to-camel-case=true 会开启下划线转驼峰映射，例如 last_name 映射到 lastName、d_id 映射到 dId。它解决的是字段名与 Java 属性名的命名风格差异。",
     "options": [
-      "mybatis.configuration.map-underscore-to-camel-case=true.",
-      "mybatis.mapper-locations=classpath:mapper/*.xml.",
-      "spring.jpa.hibernate.ddl-auto=update.",
-      "mybatis.type-aliases-package."
+      "mybatis.configuration.map-underscore-to-camel-case=true",
+      "mybatis.mapper-locations=classpath:mapper/*.xml",
+      "spring.jpa.hibernate.ddl-auto=update",
+      "mybatis.type-aliases-package"
     ],
     "answer": [
       "A"
@@ -1013,13 +1013,13 @@ window.studyQuestions = [
     "group": 2,
     "number": 7,
     "type": "choice",
-    "prompt": "Which MyBatis starter dependency is appropriate for a Spring Boot 3.x application?",
-    "explanation": "MyBatis 的 spring-boot-starter 3.0.x 系列面向 Spring Boot 3.x；早期 1.x/2.x 系列通常适配旧版 Boot。依赖坐标是 org.mybatis.spring.boot:mybatis-spring-boot-starter，并非 Spring Boot 自带的 spring-boot-starter-mybatis。",
+    "prompt": "Spring Boot 3.x 整合 MyBatis，正确的依赖选择是？",
+    "explanation": "Spring Boot 3.x 应选择与其版本体系兼容的 MyBatis Spring Boot Starter 3.x。旧版 2.x/1.x starter 面向较早的 Spring Boot 版本；集成时还应核对具体 starter 版本的兼容说明。",
     "options": [
-      "mybatis-spring-boot-starter 2.1.3 (the version used in older course materials).",
-      "The official MyBatis starter 1.3.0.",
-      "mybatis-spring-boot-starter 3.0.x (for example, 3.0.4).",
-      "spring-boot-starter-mybatis, officially provided by Spring Boot."
+      "mybatis-spring-boot-starter 2.1.3（教材版本）",
+      "mybatis 官方 starter 1.3.0",
+      "mybatis-spring-boot-starter 3.0.x（如 3.0.4）",
+      "spring-boot-starter-mybatis（Spring Boot 官方提供）"
     ],
     "answer": [
       "C"
@@ -1031,13 +1031,13 @@ window.studyQuestions = [
     "group": 2,
     "number": 8,
     "type": "choice",
-    "prompt": "Which comparison between Hibernate/Spring Data JPA and MyBatis is correct?",
-    "explanation": "MyBatis 侧重 SQL 可控性，适合复杂查询；Hibernate 是 ORM 框架，按实体映射操作数据库，Spring Data JPA 常在其上减少 Repository 样板代码。二者可共存。",
+    "prompt": "Hibernate／Spring Data JPA 与 MyBatis 的选型对比，正确的是？",
+    "explanation": "MyBatis 更强调 SQL 的显式编写和控制，适合复杂 SQL 或需要精细优化的场景；Hibernate 是 ORM 框架，可根据对象映射和操作生成 SQL。两者并非互斥，同一系统也可以按业务模块组合使用。",
     "options": [
-      "MyBatis commonly uses handwritten SQL for flexibility; Hibernate provides comprehensive ORM and is popular in traditional enterprise applications.",
-      "MyBatis never requires developers to write SQL.",
-      "Hibernate supports only Oracle databases.",
-      "The two technologies cannot coexist in the same enterprise application."
+      "MyBatis 手写 SQL，充分利用 SQL 灵活性，互联网行业常用；Hibernate 全自动 ORM，传统企业偏爱",
+      "MyBatis 完全不需要编写 SQL",
+      "Hibernate 只能用于 Oracle 数据库",
+      "两者不能在同一企业中并存"
     ],
     "answer": [
       "A"
@@ -1049,13 +1049,13 @@ window.studyQuestions = [
     "group": 2,
     "number": 9,
     "type": "choice",
-    "prompt": "Which annotation should be used when deleting an item to keep the cache consistent with the database?",
-    "explanation": "@CacheEvict 用于清除指定缓存项或缓存区域，可在删除、修改数据后使旧缓存失效。@Cacheable 用于查缓存并按需加载，@EnableCaching 用于开启缓存注解支持。",
+    "prompt": "删除商品后，为保证缓存与数据库一致，应使用的注解是？",
+    "explanation": "@CacheEvict 用于清除指定缓存中的条目。删除或修改数据库数据后，通常需要清除对应缓存，避免后续请求继续读取旧数据。默认情况下，缓存清除通常发生在方法成功执行后。",
     "options": [
-      "@Cacheable.",
-      "@EnableCaching.",
-      "@CacheEvict.",
-      "@Transactional."
+      "@Cacheable",
+      "@EnableCaching",
+      "@CacheEvict",
+      "@Transactional"
     ],
     "answer": [
       "C"
@@ -1067,13 +1067,13 @@ window.studyQuestions = [
     "group": 2,
     "number": 10,
     "type": "choice",
-    "prompt": "What is the key difference between @CachePut and @Cacheable?",
-    "explanation": "@Cacheable 在命中缓存时可跳过方法执行；@CachePut 一般仍执行方法，再把结果写入缓存。两者都可以指定 key、condition 等属性，实际是否执行还受条件配置影响。",
+    "prompt": "@CachePut 与 @Cacheable 的关键区别是？",
+    "explanation": "@CachePut 不会因为缓存命中而跳过目标方法：方法每次都会执行，执行结果再写入缓存。@Cacheable 则会先查缓存，命中时直接返回缓存值并跳过方法执行。",
     "options": [
-      "@CachePut generally executes the method and updates the cache using its return value; it is useful after creating or updating data.",
-      "@CachePut executes only when the cache is hit.",
-      "@CachePut cannot specify a cache key.",
-      "The two annotations are completely interchangeable."
+      "@CachePut 总是执行方法，并用返回结果更新缓存——用于新增／修改之后",
+      "@CachePut 只在缓存命中时执行",
+      "@CachePut 不能指定 key",
+      "两者完全等价，可互换"
     ],
     "answer": [
       "A"
@@ -1085,13 +1085,13 @@ window.studyQuestions = [
     "group": 2,
     "number": 11,
     "type": "choice",
-    "prompt": "How does @Cacheable behave?",
-    "explanation": "@Cacheable 的核心是“先查缓存”：命中时直接返回缓存值，未命中时执行方法并缓存结果（受条件与缓存管理器配置约束）。这正是缓存读优化的典型流程。",
+    "prompt": "缓存注解 @Cacheable 的行为是？",
+    "explanation": "@Cacheable 的核心是缓存结果：缓存命中时直接返回缓存数据，不再执行目标方法；缓存未命中时执行方法，并将返回结果放入缓存。",
     "options": [
-      "Always executes the method first and then updates the cache.",
-      "Can only delete cache entries.",
-      "Can only be used on Controller methods.",
-      "Checks the cache first; on a hit it returns the cached value without running the method, and on a miss it executes the method and stores the result."
+      "无论如何都执行方法，然后更新缓存",
+      "只负责删除缓存条目",
+      "只能用于 Controller 方法",
+      "先查缓存，命中返回缓存并跳过方法；未命中才执行方法并存入结果"
     ],
     "answer": [
       "D"
@@ -1103,13 +1103,13 @@ window.studyQuestions = [
     "group": 2,
     "number": 12,
     "type": "choice",
-    "prompt": "At the READ_COMMITTED isolation level, which read anomaly is prevented, and which anomalies may still occur?",
-    "explanation": "READ_COMMITTED（读已提交）保证不会读取其他事务尚未提交的数据，因此防止脏读；同一事务两次查询可能看到其他已提交事务带来的变化，故不可重复读、幻读仍可能发生。",
+    "prompt": "隔离级别 READ_COMMITTED 能防止、不能防止的读异常分别是？",
+    "explanation": "READ_COMMITTED 要求事务只能读取已经提交的数据，因此可以避免脏读。但同一事务中两次读取同一行可能得到不同结果（不可重复读），范围查询也可能出现新增或删除的记录（幻读）。",
     "options": [
-      "Dirty reads are prevented; non-repeatable reads and phantom reads may still occur.",
-      "All three anomalies are prevented.",
-      "Phantom reads are prevented; dirty reads may still occur.",
-      "No read anomalies are prevented."
+      "防止脏读；不可重复读、幻读仍可能发生",
+      "防止全部三种读异常",
+      "防止幻读；脏读仍可能发生",
+      "什么都不能防止"
     ],
     "answer": [
       "A"
@@ -1121,13 +1121,13 @@ window.studyQuestions = [
     "group": 2,
     "number": 13,
     "type": "choice",
-    "prompt": "What is the behavior of the REQUIRES_NEW transaction propagation mode?",
-    "explanation": "REQUIRES_NEW 总是开启独立的新事务，若当前已有事务则先挂起原事务；两个事务可分别提交或回滚。NESTED 才通常利用保存点实现嵌套行为。",
+    "prompt": "事务传播行为 REQUIRES_NEW 的行为是？",
+    "explanation": "REQUIRES_NEW 总是开启一个独立的新事务。如果当前已经存在事务，会先挂起当前事务，待新事务完成后再恢复原事务。它与 REQUIRED（有事务则加入）不同。",
     "options": [
-      "Join an existing transaction, if any, without creating a new one.",
-      "Always run without a transaction and throw an exception if one exists.",
-      "Always start a new transaction, suspending any existing transaction.",
-      "Run inside the current transaction using a savepoint."
+      "有事务就加入，没有就新建",
+      "必须非事务运行，有事务就抛异常",
+      "总是新建事务，并挂起现有事务",
+      "在现有事务内嵌套运行（保存点）"
     ],
     "answer": [
       "C"
@@ -1139,13 +1139,13 @@ window.studyQuestions = [
     "group": 2,
     "number": 14,
     "type": "choice",
-    "prompt": "On which layer should @Transactional generally be placed?",
-    "explanation": "事务边界通常对应完整的业务操作，因此优先加在 Service 业务方法上。例如转账需要同时扣款和入账，两个数据库操作应处于同一事务，而不是分别管理。",
+    "prompt": "@Transactional 注解应该放在哪一层？",
+    "explanation": "事务通常围绕完整业务操作划定边界，因此一般放在 Service 层的业务方法上。这样可以把多个 Repository／DAO 操作纳入同一个事务，保证业务操作的原子性。",
     "options": [
-      "Controller layer.",
-      "Domain entity class.",
-      "DAO/Repository interface only.",
-      "Service-layer business methods."
+      "Controller 层",
+      "domain 实体类上",
+      "Dao／Repository 接口上",
+      "Service 层的业务方法上"
     ],
     "answer": [
       "D"
@@ -1157,13 +1157,13 @@ window.studyQuestions = [
     "group": 2,
     "number": 15,
     "type": "choice",
-    "prompt": "By default, what does Spring do when a method annotated with @Transactional throws a RuntimeException?",
-    "explanation": "Spring 声明式事务默认遇到 RuntimeException 或 Error 会回滚；受检异常默认不触发回滚，可用 rollbackFor 配置。要注意事务代理是否生效以及异常是否被内部捕获。",
+    "prompt": "@Transactional 标注的方法抛出 RuntimeException，默认行为是？",
+    "explanation": "Spring 声明式事务默认对 RuntimeException 和 Error 回滚；对受检异常（checked exception）默认不回滚，除非通过 rollbackFor 等属性调整回滚规则。",
     "options": [
-      "Commits the transaction.",
-      "Suspends the transaction.",
-      "Ignores the exception and continues.",
-      "Rolls back the transaction."
+      "提交事务",
+      "挂起事务",
+      "忽略异常继续执行",
+      "回滚事务"
     ],
     "answer": [
       "D"
@@ -1175,13 +1175,13 @@ window.studyQuestions = [
     "group": 2,
     "number": 16,
     "type": "choice",
-    "prompt": "In a bank transfer, account A is debited successfully but crediting account B fails, so A's debit is rolled back. Which ACID property does this demonstrate?",
-    "explanation": "原子性（Atomicity）指一个事务内的操作要么全部成功，要么全部撤销。扣款和入账必须作为不可分割的整体提交，任何一步失败都应回滚。",
+    "prompt": "银行转账场景中“A 扣款成功，B 入账失败则撤销 A 的扣款”，体现的事务性质是？",
+    "explanation": "原子性要求事务中的操作要么全部成功，要么全部失败。转账中扣款和入账必须作为一个整体处理，入账失败时应回滚扣款，不能只完成一半。",
     "options": [
-      "Isolation.",
-      "Durability.",
-      "Atomicity.",
-      "Consistency."
+      "隔离性 Isolation",
+      "持久性 Durability",
+      "原子性 Atomicity",
+      "一致性 Consistency"
     ],
     "answer": [
       "C"
@@ -1193,13 +1193,13 @@ window.studyQuestions = [
     "group": 2,
     "number": 17,
     "type": "choice",
-    "prompt": "After introducing Flyway to manage the database schema, which value is recommended for spring.jpa.hibernate.ddl-auto?",
-    "explanation": "引入 Flyway 后，数据库结构变更交给版本化迁移脚本管理。JPA 的 ddl-auto 通常设置为 validate，以校验实体与现有表结构的一致性，避免 Hibernate 自动修改结构造成冲突。",
+    "prompt": "引入 Flyway 管理 schema 后，spring.jpa.hibernate.ddl-auto 推荐配置为？",
+    "explanation": "由 Flyway 负责执行版本化数据库迁移时，Hibernate 通常配置为 validate，只检查实体映射与数据库结构是否匹配，不主动创建或修改表结构，避免两个工具同时管理 schema。",
     "options": [
-      "create.",
-      "update.",
-      "validate.",
-      "create-drop."
+      "create",
+      "update",
+      "validate",
+      "create-drop"
     ],
     "answer": [
       "C"
@@ -1211,13 +1211,13 @@ window.studyQuestions = [
     "group": 2,
     "number": 18,
     "type": "choice",
-    "prompt": "Why does Flyway advise against modifying a migration that has already been applied?",
-    "explanation": "Flyway 会在 schema history 中记录迁移信息及 checksum。已执行脚本被修改后，校验值可能改变，导致 validate 或启动时报告校验失败；正确做法一般是新增后续版本迁移。",
+    "prompt": "Flyway 规定“永不修改已应用的迁移”，原因是？",
+    "explanation": "Flyway 会记录已执行迁移脚本的校验和（checksum）。如果事后修改已应用的脚本，当前文件计算出的校验和与历史记录不一致，就可能触发校验失败。因此应新增后续版本迁移，而不是修改已执行脚本。",
     "options": [
-      "Because edited scripts would become larger.",
-      "Because databases cannot recognize SQL comments.",
-      "Because Flyway records checksums; changing an applied script causes checksum validation to fail on a later startup.",
-      "Because Flyway will automatically delete all database data."
+      "修改脚本会让文件变大",
+      "数据库不认识 SQL 注释",
+      "Flyway 记录每个脚本的 checksum，改动已应用脚本会导致校验失败，下次启动报错",
+      "会自动删除数据库中的数据"
     ],
     "answer": [
       "C"
@@ -1229,13 +1229,13 @@ window.studyQuestions = [
     "group": 2,
     "number": 19,
     "type": "choice",
-    "prompt": "In the migration filename V2__add_category.sql, what does the double underscore (__) separate?",
-    "explanation": "Flyway 版本迁移命名通常采用 V<版本>__<描述>.sql。例子中的 V2 表示版本 2，双下划线后是描述 add_category，便于排序和识别。",
+    "prompt": "迁移文件名 V2__add_category.sql 中，双下划线 __ 分隔的是？",
+    "explanation": "Flyway 版本化迁移文件通常采用 V版本号__描述.sql 的命名格式。双下划线用于分隔版本号和迁移描述，例如 V2__add_category.sql。",
     "options": [
-      "The table name and column name.",
-      "The version number and the description.",
-      "The author and the date.",
-      "The database name and the script type."
+      "表名与列名",
+      "版本号与描述",
+      "作者与日期",
+      "数据库名与脚本类型"
     ],
     "answer": [
       "B"
@@ -1247,13 +1247,13 @@ window.studyQuestions = [
     "group": 2,
     "number": 20,
     "type": "choice",
-    "prompt": "Which special table does Flyway use by default to track migrations that have been executed?",
-    "explanation": "Flyway 默认使用 flyway_schema_history 表记录迁移版本、描述、脚本名称、checksum、执行结果等信息。历史记录帮助检测重复执行和脚本篡改。",
+    "prompt": "Flyway 用哪张特殊表记录哪些迁移已经运行？",
+    "explanation": "Flyway 默认使用 flyway_schema_history 表记录迁移版本、脚本名称、校验和、执行时间和执行状态等信息，以便跟踪数据库 schema 的演进历史。",
     "options": [
-      "sys_migration_log.",
-      "schema_version_info.",
-      "flyway_schema_history.",
-      "hibernate_sequence."
+      "sys_migration_log",
+      "schema_version_info",
+      "flyway_schema_history",
+      "hibernate_sequence"
     ],
     "answer": [
       "C"
@@ -1265,13 +1265,13 @@ window.studyQuestions = [
     "group": 2,
     "number": 21,
     "type": "choice",
-    "prompt": "What is required when using @Query to execute an UPDATE or DELETE statement in Spring Data JPA?",
-    "explanation": "使用 @Query 执行更新或删除时，通常还需 @Modifying 标识该语句不是普通查询，并保证处于事务中。事务可以加在 Service 层，也可以适当配置于 Repository 方法。",
+    "prompt": "用 @Query 编写 update／delete 语句执行修改操作，必须满足的条件是？",
+    "explanation": "@Query 默认用于声明查询语句；执行 JPQL 或原生 SQL 的更新、删除操作时，需要使用 @Modifying 标记为修改查询，并确保在事务中执行，通常由 Service 层的 @Transactional 提供事务边界。",
     "options": [
-      "Add @Modifying to the repository method and execute the operation in a transaction (for example, with @Transactional on the Service method).",
-      "Only make the method name start with update.",
-      "Only register the SQL statement in an XML file.",
-      "Change the return type to int; the statement will then work automatically."
+      "方法上加 @Modifying，且在事务中执行（如 Service 方法加 @Transactional）",
+      "只需要把方法命名为 update 开头",
+      "只需要在 XML 里注册该语句",
+      "把返回值改成 int 就自动生效"
     ],
     "answer": [
       "A"
@@ -1283,13 +1283,13 @@ window.studyQuestions = [
     "group": 2,
     "number": 22,
     "type": "choice",
-    "prompt": "Which two parameter-binding approaches are supported by @Query?",
-    "explanation": "@Query 支持按位置绑定（?1、?2）和按名称绑定（:name，配合 @Param('name')）。部分版本也可基于 Java 参数名推断命名参数，但课堂题中 A 最符合规范。",
+    "prompt": "@Query 传参的两种方式是？",
+    "explanation": "位置参数可以写成 ?1、?2 等，编号从 1 开始；命名参数可以写成 :name，并在方法参数上使用 @Param(\"name\") 绑定。两种方式都可以将方法参数安全地传给查询语句。",
     "options": [
-      "Positional placeholders such as ?1, and named placeholders such as :name used with @Param.",
-      "#p0 placeholders and $param variables.",
-      "Parameters can only be passed through a Map.",
-      "Parameters can only be passed through entity objects."
+      "?1 位置占位符与 :name 命名参数配合 @Param",
+      "#p0 占位符与 $param 变量",
+      "只能通过 Map 集合传参",
+      "只能通过实体对象传参"
     ],
     "answer": [
       "A"
@@ -1301,13 +1301,13 @@ window.studyQuestions = [
     "group": 2,
     "number": 23,
     "type": "choice",
-    "prompt": "How can @Query execute native database SQL instead of JPQL?",
-    "explanation": "@Query 默认解析 JPQL，面向实体名和实体属性；设置 nativeQuery=true 后可编写数据库原生 SQL，直接使用真实表名、列名及特定数据库语法。",
+    "prompt": "想让 @Query 执行数据库原生 SQL 而不是 JPQL，需要？",
+    "explanation": "在 @Query 中设置 nativeQuery = true，表示将查询内容按数据库原生 SQL 处理；默认 nativeQuery=false 时，查询内容按 JPQL 解析。",
     "options": [
-      "Make the repository method name start with runSql.",
-      "Prefix the SQL with the exec keyword.",
-      "Adding @Transactional is sufficient.",
-      "Set nativeQuery = true."
+      "把方法名改成 runSql 开头",
+      "在 SQL 前加 exec 关键字",
+      "加上 @Transactional 就够了",
+      "设置 nativeQuery = true"
     ],
     "answer": [
       "D"
@@ -1319,13 +1319,13 @@ window.studyQuestions = [
     "group": 2,
     "number": 24,
     "type": "choice",
-    "prompt": "When using PageRequest.of for pagination, how should the page number be interpreted?",
-    "explanation": "Spring Data 的 PageRequest.of(page, size) 使用从 0 开始的页码：第 1 页传 0，第 2 页传 1。这与部分 Web API 使用从 1 开始的页码不同，需要转换。",
+    "prompt": "使用 PageRequest.of 做分页时，页码参数的正确理解是？",
+    "explanation": "Spring Data 的 PageRequest 使用从 0 开始的页码：PageRequest.of(0, 10) 表示第 1 页、每页 10 条；PageRequest.of(1, 10) 表示第 2 页。",
     "options": [
-      "Page numbering starts at 0, so use 0 for the first page.",
-      "Page numbering starts at 1, so use 1 for the first page.",
-      "The page number may be any negative number.",
-      "The page number argument can be omitted."
+      "页码从 0 开始，查第 1 页应传 0",
+      "页码从 1 开始，查第 1 页传 1",
+      "页码可以是任意负数",
+      "页码参数可以省略"
     ],
     "answer": [
       "A"
@@ -1337,13 +1337,13 @@ window.studyQuestions = [
     "group": 2,
     "number": 25,
     "type": "choice",
-    "prompt": "What is the difference among Containing, StartingWith, and EndingWith in derived query methods?",
-    "explanation": "Containing 对应包含（LIKE '%x%'）；StartingWith 对应前缀匹配（LIKE 'x%'）；EndingWith 对应后缀匹配（LIKE '%x'）。Spring Data JPA 会适当处理通配符转义。",
+    "prompt": "Containing／StartingWith／EndingWith 三个条件关键字的区别是？",
+    "explanation": "Containing 表示包含，查询模式相当于 %值%；StartingWith 表示以指定值开头，相当于 值%；EndingWith 表示以指定值结尾，相当于 %值。底层通常使用 LIKE 实现。",
     "options": [
-      "They correspond to =, >, and < comparisons, respectively.",
-      "They control case sensitivity, sorting, and deduplication, respectively.",
-      "They are equivalent and interchangeable.",
-      "They use LIKE patterns %x%, x%, and %x, respectively."
+      "分别对应 =、>、< 三种比较",
+      "分别忽略大小写、排序、去重",
+      "没有区别，可以互换",
+      "分别绑定 %x%、x%、%x（底层都是 LIKE）"
     ],
     "answer": [
       "D"
@@ -1355,13 +1355,13 @@ window.studyQuestions = [
     "group": 2,
     "number": 26,
     "type": "choice",
-    "prompt": "Which naming convention is used for derived query methods?",
-    "explanation": "派生查询常写成 findByNameAndAgeGreaterThan 等：方法前缀说明查询意图，By 后通过属性名与 And、Or、GreaterThan 等关键词组织条件。注意题目 C 的“必须”不够严谨：实际也支持 query、search、stream、count、exists、delete 等前缀。",
+    "prompt": "查询方法名派生（derived query）的命名规则是？",
+    "explanation": "派生查询通过 Repository 方法名解析查询意图，常见形式为 findBy属性名、getBy属性名、readBy属性名，并可用 And、Or、Containing、GreaterThan 等关键字组合条件。Spring Data 还支持 exists、count、delete 等其他查询前缀，因此题目中的 find/get/read 是常见形式而非全部形式。",
     "options": [
-      "Method names must begin with select.",
-      "Method names are arbitrary because @Query always parses them.",
-      "Method names typically start with find/get/read; condition property names are capitalized and connected using condition keywords.",
-      "Only primary-key queries are supported."
+      "必须以 select 开头",
+      "方法名随意，靠 @Query 注解解析",
+      "必须以 find／get／read 开头，条件属性首字母大写，用条件关键字连接",
+      "只能按主键查询"
     ],
     "answer": [
       "C"
@@ -1373,13 +1373,13 @@ window.studyQuestions = [
     "group": 2,
     "number": 27,
     "type": "choice",
-    "prompt": "Which method is used by Specification to construct query predicates?",
-    "explanation": "Specification<T> 的核心方法是 toPredicate(root, query, criteriaBuilder)，返回 Predicate 作为筛选条件，可使用 CriteriaBuilder 拼接动态 where 条件。",
+    "prompt": "Specification 构造查询条件的方法是？",
+    "explanation": "Specification 的核心方法是 toPredicate(root, query, criteriaBuilder)，通过 Criteria API 根据实体属性和查询条件构造 Predicate，最终交给 JPA 执行条件查询。",
     "options": [
-      "toSql().",
-      "build().",
-      "toPredicate().",
-      "createCriteria()."
+      "toSql()",
+      "build()",
+      "toPredicate()",
+      "createCriteria()"
     ],
     "answer": [
       "C"
@@ -1391,13 +1391,13 @@ window.studyQuestions = [
     "group": 2,
     "number": 28,
     "type": "choice",
-    "prompt": "Which statement about JpaSpecificationExecutor is correct?",
-    "explanation": "JpaSpecificationExecutor 是独立的扩展接口，提供 findAll(Specification)、分页等条件查询能力。通常让同一个 Repository 同时继承 JpaRepository 与 JpaSpecificationExecutor。",
+    "prompt": "关于 JpaSpecificationExecutor，说法正确的是？",
+    "explanation": "JpaSpecificationExecutor 是用于执行 Specification 条件查询的独立接口，不是 JpaRepository 的父接口。自定义 Repository 通常同时继承 JpaRepository 和 JpaSpecificationExecutor，以兼顾 CRUD、分页排序和动态条件查询。",
     "options": [
-      "It directly extends CrudRepository.",
-      "It extends JpaRepository and automatically inherits all CRUD methods.",
-      "It is a separate interface that works with Specification to build Criteria-based conditional queries.",
-      "It only supports full-table queries and cannot apply conditions."
+      "它是 CrudRepository 的直接父接口",
+      "它继承自 JpaRepository，自动获得全部 CRUD 方法",
+      "它是继承链之外的独立接口，配合 Specification 做 Criteria 条件查询",
+      "它只能做全表查询，不支持条件"
     ],
     "answer": [
       "C"
@@ -1409,13 +1409,13 @@ window.studyQuestions = [
     "group": 2,
     "number": 29,
     "type": "choice",
-    "prompt": "Which group contains methods specifically declared by JpaRepository rather than its parent interfaces?",
-    "explanation": "JpaRepository 增加 flush、saveAndFlush、批量操作及 getReferenceById 等 JPA 特有能力。save、findById、count 等来源于 CRUD 层；分页排序方法属于父接口能力（具体继承结构会随 Spring Data 版本调整）。",
+    "prompt": "下列哪组方法是 JpaRepository 特有（父接口没有声明）的？",
+    "explanation": "save、findById、count、existsById、deleteAll 等通用方法来自上层 Repository 接口；分页和排序方法来自分页排序接口。flush、saveAndFlush、批量删除以及 getReferenceById 等属于 JpaRepository 提供的 JPA 扩展能力。",
     "options": [
-      "save / findById / findAll.",
-      "flush / saveAndFlush / deleteAllInBatch / getReferenceById.",
-      "findAll(Sort) / findAll(Pageable).",
-      "count / existsById / deleteAll."
+      "save／findById／findAll",
+      "flush／saveAndFlush／deleteAllInBatch／getReferenceById",
+      "findAll(Sort)／findAll(Pageable)",
+      "count／existsById／deleteAll"
     ],
     "answer": [
       "B"
@@ -1427,13 +1427,13 @@ window.studyQuestions = [
     "group": 2,
     "number": 30,
     "type": "choice",
-    "prompt": "Which interface provides both sorted retrieval of all results and page-based retrieval as a Page?",
-    "explanation": "PagingAndSortingRepository 声明 findAll(Sort) 与 findAll(Pageable)，分别支持排序和分页查询。JpaRepository 通常通过继承关系提供这些能力。",
+    "prompt": "需要“按排序条件返回全部”与“按分页条件返回 Page”两个方法，应继承的接口是？",
+    "explanation": "PagingAndSortingRepository 提供 findAll(Sort) 和 findAll(Pageable) 等方法，分别用于排序查询和分页查询。若还需要 CRUD 能力，应同时继承相应的 CRUD Repository 接口；Spring Data 3.x 中这一点尤其需要注意。",
     "options": [
-      "PagingAndSortingRepository.",
-      "Repository.",
-      "CrudRepository.",
-      "JpaSpecificationExecutor."
+      "PagingAndSortingRepository",
+      "Repository",
+      "CrudRepository",
+      "JpaSpecificationExecutor"
     ],
     "answer": [
       "A"
@@ -1445,13 +1445,13 @@ window.studyQuestions = [
     "group": 2,
     "number": 31,
     "type": "choice",
-    "prompt": "Which is the correct Spring Data Repository inheritance order, from parent to child, as presented in the course?",
-    "explanation": "题目按常见教学简图，正确顺序是 Repository → CrudRepository → PagingAndSortingRepository → JpaRepository。版本提醒：Spring Data 3.x 中 PagingAndSortingRepository 不再直接继承 CrudRepository，而 JpaRepository 同时拥有两者相关能力，实际源码是分支接口关系。",
+    "prompt": "Spring Data Repository 接口继承主干（从父到子）的正确顺序是？",
+    "explanation": "按传统教材／旧版 Spring Data 的简化继承模型，本题选择 A：Repository 是标记接口，CrudRepository 增加 CRUD，PagingAndSortingRepository 增加分页排序，JpaRepository 提供 JPA 扩展能力。注意：Spring Data 3.0 起，PagingAndSortingRepository 不再继承 CrudRepository，二者成为 Repository 下的不同分支；因此在 Spring Boot 3.x 中不应把该选项理解为严格的实际线性继承链。",
     "options": [
-      "Repository → CrudRepository → PagingAndSortingRepository → JpaRepository.",
-      "Repository → JpaRepository → CrudRepository → PagingAndSortingRepository.",
-      "CrudRepository → Repository → JpaRepository → PagingAndSortingRepository.",
-      "JpaRepository → CrudRepository → Repository."
+      "Repository → CrudRepository → PagingAndSortingRepository → JpaRepository",
+      "Repository → JpaRepository → CrudRepository → PagingAndSortingRepository",
+      "CrudRepository → Repository → JpaRepository → PagingAndSortingRepository",
+      "JpaRepository → CrudRepository → Repository"
     ],
     "answer": [
       "A"
@@ -1463,13 +1463,13 @@ window.studyQuestions = [
     "group": 2,
     "number": 32,
     "type": "choice",
-    "prompt": "What is a key characteristic of Spring Data's Repository marker interface?",
-    "explanation": "Repository<T, ID> 是标记接口，本身不声明 CRUD 方法。Spring Data 可为扫描到的具体 Repository 子接口生成代理实现；具体扫描仍需要相关自动配置或启用仓库支持。",
+    "prompt": "Spring Data 的 Repository 标识接口的特点是？",
+    "explanation": "Repository<T, ID> 本身主要是标记接口，不直接声明 CRUD 方法。Spring Data 扫描继承该接口的具体 Repository 接口后，会为其创建代理实现并注册到 Spring 容器，因此通常不需要手写实现类。",
     "options": [
-      "It provides default implementations for the entire CRUD API.",
-      "It declares no methods; Spring Data can discover repository interfaces and create proxy beans for them.",
-      "It requires developers to provide their own implementation classes.",
-      "It can only be configured through XML."
+      "包含全套 CRUD 方法的默认实现",
+      "一个方法都没有，被包扫描发现后自动创建对应 bean",
+      "必须提供实现类才能注入容器",
+      "只能通过 XML 配置使用"
     ],
     "answer": [
       "B"
@@ -1481,13 +1481,13 @@ window.studyQuestions = [
     "group": 2,
     "number": 33,
     "type": "choice",
-    "prompt": "What is the return type of productRepository.findById(id)?",
-    "explanation": "CrudRepository.findById(ID) 返回 Optional<T>；当记录不存在时返回 Optional.empty()，避免直接返回 null。使用时可以调用 orElse、orElseThrow、ifPresent 等方法处理缺失情形。",
+    "prompt": "productRepository.findById(id) 的返回类型是？",
+    "explanation": "CrudRepository／JpaRepository 的 findById(ID) 返回 Optional<T>，用于明确表达记录可能不存在的情况。调用方可以使用 isPresent、orElse、orElseThrow 等方式处理查询结果。",
     "options": [
-      "Product.",
-      "List<Product>.",
-      "Optional<Product>.",
-      "Page<Product>."
+      "Product",
+      "List<Product>",
+      "Optional<Product>",
+      "Page<Product>"
     ],
     "answer": [
       "C"
@@ -1499,13 +1499,13 @@ window.studyQuestions = [
     "group": 2,
     "number": 34,
     "type": "choice",
-    "prompt": "What typically happens when JpaRepository.save() receives an entity with an existing primary-key value?",
-    "explanation": "按题目假设“该主键对应记录已存在”，save 往往走合并（merge）路径以更新记录。注意真实行为取决于实体是否被判断为新对象、版本字段及记录是否存在；仅仅非空 ID 并不绝对保证 UPDATE。",
+    "prompt": "调用 JpaRepository 的 save() 方法传入带主键值的实体，结果是？",
+    "explanation": "对于已存在的实体，Spring Data JPA 通常会通过 merge 机制合并状态，最终更新对应记录，而不是简单地无条件插入。严格来说，save 会先判断实体是否为新对象；若主键对应的记录不存在，具体结果还会受实体新旧状态判断和持久化策略影响。",
     "options": [
-      "It always throws a primary-key conflict exception.",
-      "It ignores the key and always inserts a new row.",
-      "It updates the existing row identified by that primary key.",
-      "It automatically deletes the row with that primary key."
+      "必然抛出主键冲突异常",
+      "忽略主键总是新增",
+      "按主键更新已有记录",
+      "自动删除该主键的记录"
     ],
     "answer": [
       "C"
@@ -1517,13 +1517,13 @@ window.studyQuestions = [
     "group": 2,
     "number": 35,
     "type": "choice",
-    "prompt": "An entity property is named name, but the corresponding database column is uname. Which annotation defines this mapping?",
-    "explanation": "@Column(name = 'uname') 用于将实体属性 name 映射到数据库列 uname。@Transient 表示属性不参与持久化；@JoinColumn 一般用于关联关系中的外键列。",
+    "prompt": "实体属性名为 name，对应列名是 uname，应使用哪个注解建立映射？",
+    "explanation": "@Column(name = \"uname\") 用于指定实体字段映射到数据库中的列名 uname。@Transient 表示该属性不参与持久化；@JoinColumn 主要用于关联关系中的连接列映射。",
     "options": [
-      "@Transient.",
-      "@Column(name = \"uname\").",
-      "@Query(\"uname\").",
-      "@JoinColumn used to force the binding."
+      "@Transient",
+      "@Column(name = \"uname\")",
+      "@Query(\"uname\")",
+      "@JoinColumn 强制绑定"
     ],
     "answer": [
       "B"
@@ -1535,13 +1535,13 @@ window.studyQuestions = [
     "group": 2,
     "number": 36,
     "type": "choice",
-    "prompt": "The product table has an auto-increment primary key id (AUTO_INCREMENT). Which annotations should be used for the entity's primary-key field?",
-    "explanation": "@Id 标注主键；@GeneratedValue(strategy = GenerationType.IDENTITY) 常用于依靠 MySQL AUTO_INCREMENT 产生主键。注意使用 Spring Boot 3.x 时注解应来自 jakarta.persistence。",
+    "prompt": "product 表主键 id 为自增（AUTO_INCREMENT），实体主键属性的正确注解是？",
+    "explanation": "@Id 标记主键，@GeneratedValue(strategy = GenerationType.IDENTITY) 表示主键值由数据库 Identity／自增机制生成，常用于 MySQL AUTO_INCREMENT 字段。",
     "options": [
-      "@Id together with @GeneratedValue(strategy = GenerationType.IDENTITY).",
-      "@PrimaryKey(auto = true).",
-      "@Column(unique = true) alone.",
-      "@AutoIncrement."
+      "@Id + @GeneratedValue(strategy = GenerationType.IDENTITY)",
+      "@PrimaryKey(auto = true)",
+      "@Column(unique = true) 单独使用",
+      "@AutoIncrement"
     ],
     "answer": [
       "A"
@@ -1553,13 +1553,13 @@ window.studyQuestions = [
     "group": 2,
     "number": 37,
     "type": "choice",
-    "prompt": "What is the greatest risk of setting spring.jpa.hibernate.ddl-auto to create?",
-    "explanation": "ddl-auto=create 通常会在构建 schema 时先删除再创建受管表，因此可能丢失历史数据。生产环境应谨慎，尤其不要把 create 或 create-drop 当作常规迁移手段。",
+    "prompt": "ddl-auto 设为 create 的最大风险是？",
+    "explanation": "Hibernate 的 create 会根据实体映射重新创建数据库 schema，可能先删除已有表再创建新表，因此会造成已有数据丢失。生产环境不应随意使用 create。",
     "options": [
-      "The application will start more slowly.",
-      "INSERT statements will become impossible.",
-      "The number of database connections will surge.",
-      "Existing tables may be dropped and recreated on startup, causing data loss."
+      "应用启动变慢",
+      "无法执行 insert 语句",
+      "数据库连接数暴增",
+      "每次加载先删表再建表，已有数据全部丢失"
     ],
     "answer": [
       "D"
@@ -1571,13 +1571,13 @@ window.studyQuestions = [
     "group": 2,
     "number": 38,
     "type": "choice",
-    "prompt": "What does spring.jpa.hibernate.ddl-auto=update do?",
-    "explanation": "update 尝试根据实体映射修改数据库表结构，通常不会主动清空已有数据；但它并非可靠的生产迁移管理方案，复杂变更建议使用 Flyway 或 Liquibase。validate 才是只校验。",
+    "prompt": "spring.jpa.hibernate.ddl-auto=update 的行为是？",
+    "explanation": "update 会尝试根据实体映射调整数据库 schema，通常保留已有数据，不像 create 那样重建表。但它并非完整可靠的数据库版本迁移工具，生产环境更推荐使用 Flyway 或 Liquibase 管理结构变更。",
     "options": [
-      "Drops and recreates tables every time the application starts.",
-      "Creates or adjusts table structures to match entities while generally preserving existing data.",
-      "Automatically drops tables when the application shuts down.",
-      "Only checks whether entity mappings match the schema."
+      "每次加载都先删表再建表",
+      "创建或更新表结构以匹配实体，保留已有数据",
+      "关闭应用时自动删表",
+      "只校验表结构与实体映射是否一致"
     ],
     "answer": [
       "B"
@@ -1589,13 +1589,13 @@ window.studyQuestions = [
     "group": 2,
     "number": 39,
     "type": "choice",
-    "prompt": "Which two components are commonly added to the classpath by spring-boot-starter-data-jpa?",
-    "explanation": "Spring Boot 的 data-jpa starter 默认引入 Hibernate ORM 作为常见 JPA 实现，并通过 JDBC starter 引入 HikariCP 连接池。具体依赖版本由 Spring Boot BOM 管理。",
+    "prompt": "添加 spring-boot-starter-data-jpa 依赖后，自动进入 classpath 的两个组件是？",
+    "explanation": "Spring Boot Data JPA starter 会引入 JPA 相关依赖，默认常用 Hibernate 作为 JPA 实现；其 JDBC starter 依赖通常也会带入 HikariCP，作为默认连接池候选。",
     "options": [
-      "JUnit and Mockito.",
-      "Hibernate and HikariCP.",
-      "Druid and Logback.",
-      "Thymeleaf and Jackson."
+      "JUnit 与 Mockito",
+      "Hibernate 与 HikariCP",
+      "Druid 与 Logback",
+      "Thymeleaf 与 Jackson"
     ],
     "answer": [
       "B"
@@ -1607,13 +1607,13 @@ window.studyQuestions = [
     "group": 2,
     "number": 40,
     "type": "choice",
-    "prompt": "In a Spring Boot 3.x application, which package should be imported for the entity's @Id annotation?",
-    "explanation": "Spring Boot 3.x 基于 Jakarta EE，JPA 注解包由旧的 javax.persistence 迁移为 jakarta.persistence；@Id、@Entity、@Column 等都应从新的命名空间导入。",
+    "prompt": "Spring Boot 3.x 项目中，实体类 import 主键注解 @Id 应使用的命名空间是？",
+    "explanation": "Spring Boot 3.x 基于 Jakarta EE 9 及更高版本的命名空间迁移，JPA 注解应从 jakarta.persistence 导入，而不是旧版 javax.persistence。",
     "options": [
-      "java.persistence.*.",
-      "javax.persistence.*.",
-      "org.hibernate.annotations.*.",
-      "jakarta.persistence.*."
+      "java.persistence.*",
+      "javax.persistence.*",
+      "org.hibernate.annotations.*",
+      "jakarta.persistence.*"
     ],
     "answer": [
       "D"
@@ -1625,13 +1625,13 @@ window.studyQuestions = [
     "group": 2,
     "number": 41,
     "type": "choice",
-    "prompt": "What is the relationship between Spring Data JPA and Hibernate?",
-    "explanation": "JPA 是持久化规范，Hibernate 可作为 JPA Provider 执行 ORM，Spring Data JPA 在 Repository 层提供额外抽象以减少 CRUD 代码。三者各司其职而非相互替代。",
+    "prompt": "Spring Data JPA 与 Hibernate 的关系是？",
+    "explanation": "Spring Data JPA 在 JPA 规范之上提供 Repository 抽象，简化数据访问层开发；Hibernate 是常见的 JPA 持久化实现（Provider），负责将 JPA 操作落实为具体 ORM 和 SQL 执行。",
     "options": [
-      "Spring Data JPA completely replaces Hibernate, so they cannot coexist.",
-      "They have no dependency relationship and must always be used separately.",
-      "Hibernate belongs to the Controller layer, while Spring Data JPA belongs to the View layer.",
-      "Spring Data JPA is a higher-level abstraction on top of JPA, commonly using Hibernate as the default JPA provider."
+      "Spring Data JPA 完全取代了 Hibernate，二者不能共存",
+      "两者没有任何依赖关系，可任意选其一独立使用",
+      "Hibernate 负责控制器层，Spring Data JPA 负责视图层",
+      "Spring Data JPA 是对 JPA 更高级的封装，默认由 Hibernate 提供实现"
     ],
     "answer": [
       "D"
@@ -1643,13 +1643,13 @@ window.studyQuestions = [
     "group": 2,
     "number": 42,
     "type": "choice",
-    "prompt": "Which statement correctly describes JPA?",
-    "explanation": "JPA（Jakarta Persistence）定义实体映射及持久化操作的接口/规范，本身不是数据库或具体 ORM 实现。Hibernate、EclipseLink 等负责实现这些规范。",
+    "prompt": "关于 JPA 的正确定位是？",
+    "explanation": "JPA 是 Java 持久化领域的标准规范，定义实体映射、EntityManager 和查询等接口与行为。它本身不是具体 ORM 实现，需要 Hibernate、EclipseLink 等 Provider 来实现规范。",
     "options": [
-      "JPA is another name for Hibernate.",
-      "JPA is a new kind of database.",
-      "JPA can only be used through XML and does not support annotations.",
-      "JPA is a Jakarta EE specification for mapping objects to tables through annotations or XML; it does not itself provide an implementation."
+      "JPA 是 Hibernate 的别名",
+      "JPA 是一种新型数据库",
+      "JPA 只能通过 XML 使用，不支持注解",
+      "JPA 是 Jakarta EE 标准规范，用注解或 XML 描述对象与表的映射，本身不提供实现"
     ],
     "answer": [
       "D"
@@ -1661,13 +1661,13 @@ window.studyQuestions = [
     "group": 2,
     "number": 43,
     "type": "choice",
-    "prompt": "What does ORM (Object-Relational Mapping) mean?",
-    "explanation": "ORM 在面向对象模型与关系型数据库之间建立映射，例如 Product 类对应 product 表、字段对应列。开发者可通过实体对象进行持久化操作，由框架生成或执行相应 SQL。",
+    "prompt": "ORM（对象关系映射）的含义是？",
+    "explanation": "ORM 将面向对象模型与关系数据库模型关联起来，例如把 Java 实体类映射到数据库表，把对象属性映射到列。开发者可以通过对象和持久化 API 完成数据操作。",
     "options": [
-      "Automatically translating Java source code into HTML pages.",
-      "A database backup technology.",
-      "Mapping Java objects to relational database tables so that operating on objects can correspond to database operations.",
-      "Compiling SQL statements into Java bytecode."
+      "把 Java 代码自动翻译成 HTML 页面",
+      "一种数据库备份技术",
+      "在 Java 对象与数据库表之间自动映射，操作对象即操作表",
+      "把 SQL 语句编译成 Java 字节码"
     ],
     "answer": [
       "C"
@@ -1679,13 +1679,13 @@ window.studyQuestions = [
     "group": 2,
     "number": 44,
     "type": "choice",
-    "prompt": "How did the course verify that DataSource auto-configuration was effective?",
-    "explanation": "在 @SpringBootTest 中注入 DataSource Bean 并输出 dataSource.getClass()，可验证容器是否创建数据源以及实际采用 HikariCP、Druid 等哪种实现。MySQL 的 3306 端口不是 HTTP 页面。",
+    "prompt": "验证数据源自动配置是否生效，课程采用的方式是？",
+    "explanation": "通过 Spring Boot 测试上下文注入 DataSource，并打印 dataSource.getClass()，可以直接确认容器最终创建的数据源实现类，例如 HikariDataSource 或 DruidDataSource。",
     "options": [
-      "Check whether a log file was generated under the target directory.",
-      "Use an @SpringBootTest test class, inject DataSource, and print its actual implementation class.",
-      "Restart the operating system before reconnecting to the database.",
-      "Enter http://localhost:3306 in a web browser."
+      "查看 target 目录下是否生成日志文件",
+      "@SpringBootTest 测试类注入 DataSource，输出其实际类型",
+      "重启操作系统后再连接数据库",
+      "在浏览器输入 http://localhost:3306 测试"
     ],
     "answer": [
       "B"
@@ -1697,13 +1697,13 @@ window.studyQuestions = [
     "group": 2,
     "number": 45,
     "type": "choice",
-    "prompt": "What is a prerequisite for properties such as spring.datasource.druid.max-active to take effect?",
-    "explanation": "Druid 特有的 spring.datasource.druid.* 配置需要相应的 Druid Spring Boot Starter 自动配置和属性绑定支持。仅添加核心包或单独写 YAML 不会自动完成这些参数的绑定。",
+    "prompt": "spring.datasource.druid.max-active 等连接池参数要生效，前提是？",
+    "explanation": "要让 Spring Boot 自动识别并绑定 Druid 专属配置，通常需要引入与 Spring Boot 3 兼容的 Druid starter。仅有核心库或仅把属性写入配置文件，并不保证自动配置和属性绑定会生效。",
     "options": [
-      "Add the druid-spring-boot-3-starter dependency.",
-      "Add any version of the Druid core library only.",
-      "Merely put the properties in application.yml.",
-      "Enable a debug=true condition evaluation report."
+      "引入 druid-spring-boot-3-starter",
+      "任意版本的 druid 核心库即可",
+      "把参数写到 yml 文件里",
+      "开启 debug=true 条件评估报告"
     ],
     "answer": [
       "A"
@@ -1715,13 +1715,13 @@ window.studyQuestions = [
     "group": 2,
     "number": 46,
     "type": "choice",
-    "prompt": "What is the correct way to switch the connection pool to Alibaba's open-source Druid?",
-    "explanation": "可引入适配的 Druid Starter，并显式指定 spring.datasource.type=com.alibaba.druid.pool.DruidDataSource（也可按 Starter 的自动配置约定配置）。Druid 是 DataSource/连接池，不是 MySQL JDBC Driver。",
+    "prompt": "想把连接池换成阿里开源的 Druid，正确做法是？",
+    "explanation": "需要先引入 Druid 相关依赖，再通过 spring.datasource.type 指定 DataSource 实现类为 com.alibaba.druid.pool.DruidDataSource，并按需配置连接池参数。Druid 不是 Spring Boot 默认优先选择的连接池。",
     "options": [
-      "Add a Druid dependency and set spring.datasource.type to com.alibaba.druid.pool.DruidDataSource.",
-      "Configure nothing; Spring Boot automatically prefers Druid.",
-      "Leave the username and password blank.",
-      "Change the JDBC driver class name to com.mysql.cj.jdbc.DruidDriver."
+      "添加 Druid 依赖，并在配置中用 spring.datasource.type 指定实现类 com.alibaba.druid.pool.DruidDataSource",
+      "什么都不配，Spring Boot 默认就会自动选择 Druid",
+      "把 username 和 password 留空",
+      "把驱动类名改成 com.mysql.cj.jdbc.DruidDriver"
     ],
     "answer": [
       "A"
@@ -1733,13 +1733,13 @@ window.studyQuestions = [
     "group": 2,
     "number": 47,
     "type": "choice",
-    "prompt": "A MySQL connection reports 'The server time zone value ... is unrecognized'. What is the most direct fix among the options?",
-    "explanation": "这是典型的 JDBC 驱动无法识别服务器时区名称的问题。可在 JDBC URL 指定有效的 serverTimezone，例如 GMT%2B8（即 GMT+8，+ 需 URL 编码）；实际项目也可使用 Asia/Shanghai 或正确配置服务器时区。",
+    "prompt": "连接 MySQL 报 The server time zone value ... unrecognized 时区错误，最直接的解决办法是？",
+    "explanation": "可以在 JDBC URL 中明确指定 serverTimezone，例如 serverTimezone=GMT%2B8。这里将加号编码为 %2B，避免 URL 参数解析时把 + 误处理为空格。",
     "options": [
-      "Append serverTimezone=GMT%2B8 to the JDBC URL.",
-      "Upgrade the JDK to 21.",
-      "Change the username to root.",
-      "Comment out spring.datasource.url."
+      "在 URL 中追加 serverTimezone=GMT%2B8",
+      "升级 JDK 到 21",
+      "把用户名改成 root",
+      "注释掉 spring.datasource.url"
     ],
     "answer": [
       "A"
@@ -1751,13 +1751,13 @@ window.studyQuestions = [
     "group": 2,
     "number": 48,
     "type": "choice",
-    "prompt": "Under which conditions does Hikari data-source auto-configuration take effect in DataSourceConfiguration?",
-    "explanation": "Hikari 自动配置不仅要求存在 Hikari 依赖，还应满足 Bean 缺失及类型条件；Spring Boot 一般遵循“用户自定义 Bean 优先”，显式 type 设置也会影响选择。",
+    "prompt": "DataSourceConfiguration 中 Hikari 自动配置生效的条件组合是？",
+    "explanation": "Hikari 自动配置通常要求 Hikari 类位于 classpath、容器中不存在用户自定义的 DataSource Bean，并且 spring.datasource.type 与 Hikari 类型匹配或未显式指定（允许默认匹配）。因此不是只要类存在就一定创建 Hikari 数据源。",
     "options": [
-      "Only the HikariDataSource class must exist on the classpath.",
-      "It always overrides a user-defined DataSource bean.",
-      "HikariCP is on the classpath, no existing DataSource bean is defined, and spring.datasource.type is compatible with Hikari or not set.",
-      "spring.datasource.type=com.zaxxer.hikari.HikariDataSource must always be explicitly configured."
+      "仅要求 classpath 上存在 HikariDataSource 类",
+      "用户已自定义 DataSource Bean 时仍然强制生效",
+      "classpath 有 HikariCP + 容器中没有现成 DataSource Bean + spring.datasource.type 匹配（或缺省）",
+      "必须显式写 spring.datasource.type=com.zaxxer.hikari.HikariDataSource 才生效"
     ],
     "answer": [
       "C"
@@ -1769,13 +1769,13 @@ window.studyQuestions = [
     "group": 2,
     "number": 49,
     "type": "choice",
-    "prompt": "What is Spring Boot's default preference order when choosing an available JDBC connection pool?",
-    "explanation": "Spring Boot 默认优先选择 HikariCP，其次 Tomcat JDBC Pool，再次 Commons DBCP2（现代版本还可能继续尝试 Oracle UCP）。安装 JDBC/JPA starter 通常就会带来 HikariCP。",
+    "prompt": "Spring Boot 默认数据源选择算法的正确顺序是？",
+    "explanation": "在题目所涉及的常见 Spring Boot 数据源自动配置选择中，优先考虑 HikariCP，其次是 Tomcat JDBC Pool，再其次是 Commons DBCP2。若项目显式指定 spring.datasource.type，则应以显式配置为准。",
     "options": [
-      "DBCP2 → tomcat-jdbc → HikariCP.",
-      "HikariCP → tomcat-jdbc → DBCP2.",
-      "tomcat-jdbc → HikariCP → DBCP2.",
-      "HikariCP → DBCP2 → tomcat-jdbc."
+      "DBCP2 → tomcat-jdbc → HikariCP",
+      "HikariCP → tomcat-jdbc → DBCP2",
+      "tomcat-jdbc → HikariCP → DBCP2",
+      "HikariCP → DBCP2 → tomcat-jdbc"
     ],
     "answer": [
       "B"
@@ -1787,13 +1787,13 @@ window.studyQuestions = [
     "group": 2,
     "number": 50,
     "type": "choice",
-    "prompt": "When Spring Boot auto-configures a DataSource without an explicit pool-type override, which implementation has the highest priority?",
-    "explanation": "默认候选优先级最高的是 com.zaxxer.hikari.HikariDataSource。它具备较好的性能与稳定性，是 Spring Boot JDBC/JPA starter 的常见默认连接池；Druid 通常需要额外引入并配置。",
+    "prompt": "Spring Boot 默认自动配置数据源时，无条件优先选择的实现是？",
+    "explanation": "在 Spring Boot 默认连接池选择中，classpath 存在 HikariCP 且没有其他覆盖条件时，通常优先使用 HikariDataSource。若需要使用 Druid 等连接池，应额外引入依赖并进行相应配置。",
     "options": [
-      "org.apache.commons.dbcp2.BasicDataSource.",
-      "com.alibaba.druid.pool.DruidDataSource.",
-      "org.apache.tomcat.jdbc.pool.DataSource.",
-      "com.zaxxer.hikari.HikariDataSource."
+      "org.apache.commons.dbcp2.BasicDataSource",
+      "com.alibaba.druid.pool.DruidDataSource",
+      "org.apache.tomcat.jdbc.pool.DataSource",
+      "com.zaxxer.hikari.HikariDataSource"
     ],
     "answer": [
       "D"
