@@ -7599,45 +7599,94 @@ window.studyQuestions = [
     "course": "spring",
     "group": 4,
     "number": 1,
-    "type": "written",
-    "prompt": "某团队接手一个传统 Spring 项目，pom.xml 中有数百行依赖声明，升级其中一个库的版本后多处出现 NoSuchMethodError。改用 Spring Boot 后这类版本冲突问题明显缓解，主要得益于哪个核心特性 -",
-    "explanation": "启动依赖项（Starter）"
+    "type": "choice",
+    "prompt": "某团队接手一个传统 Spring 项目，pom.xml 中有数百行依赖声明，升级其中一个库的版本后多处出现 NoSuchMethodError。改用 Spring Boot 后这类版本冲突问题明显缓解，主要得益于哪个核心特性？",
+    "explanation": "启动依赖项（Starter）",
+    "options": [
+      "组件扫描（Component Scan）",
+      "Spring MVC 请求映射",
+      "启动依赖项（Starter）",
+      "Actuator 管理端点"
+    ],
+    "answer": [
+      "C"
+    ]
   },
   {
     "id": "spring-4-written-2",
     "course": "spring",
     "group": 4,
     "number": 2,
-    "type": "written",
-    "prompt": "运维人员在一台只安装了 JDK 21 的服务器上部署 Spring Boot 应用，未安装任何外部容器，直接执行 java -jar app.jar 后应用即可对外提供 HTTP 服务。这依赖 Spring Boot 的哪项能力 -",
-    "explanation": "可执行 JAR 内嵌服务器"
+    "type": "choice",
+    "prompt": "运维人员在一台只安装了 JDK 21 的服务器上部署 Spring Boot 应用，未安装任何外部容器，直接执行 java -jar app.jar 后应用即可对外提供 HTTP 服务。这依赖 Spring Boot 的哪项能力？",
+    "explanation": "可执行 JAR 内嵌服务器",
+    "options": [
+      "可执行 JAR 内嵌服务器",
+      "Actuator 健康检查",
+      "DevTools 自动重启",
+      "传统 WAR 包部署到外置 Tomcat"
+    ],
+    "answer": [
+      "A"
+    ]
   },
   {
     "id": "spring-4-written-3",
     "course": "spring",
     "group": 4,
     "number": 3,
-    "type": "written",
-    "prompt": "启动类位于 com.demo 包，控制器 GoodsController 位于 com.controller 包且已标注 @RestController。应用正常启动后访问该控制器始终 404，最可能的原因是 -",
-    "explanation": "com.controller 不在 @ComponentScan 默认扫描范围（启动类所在包及子包）"
+    "type": "choice",
+    "prompt": "启动类位于 com.demo 包，控制器 GoodsController 位于 com.controller 包且已标注 @RestController。应用正常启动后访问该控制器始终 404，最可能的原因是？",
+    "explanation": "com.controller 不在 @ComponentScan 默认扫描范围（启动类所在包及子包）",
+    "options": [
+      "嵌入式 Tomcat 只处理静态资源",
+      "@RestController 必须和 @Service 同时使用",
+      "控制器未注册到 Actuator 管理端点",
+      "com.controller 不在 @ComponentScan 默认扫描范围（启动类所在包及子包）"
+    ],
+    "answer": [
+      "D"
+    ]
   },
   {
     "id": "spring-4-written-4",
     "course": "spring",
     "group": 4,
     "number": 4,
-    "type": "written",
-    "prompt": "下列选项中属于 Spring Boot 四大核心特性的是 -",
-    "explanation": "启动依赖项（Starter Dependencies）\n自动配置（Automatic Configuration）"
+    "type": "multi",
+    "prompt": "下列选项中属于 Spring Boot 四大核心特性的是？",
+    "explanation": "启动依赖项（Starter Dependencies）\n自动配置（Automatic Configuration）",
+    "options": [
+      "Spring Security 表单登录",
+      "启动依赖项（Starter Dependencies）",
+      "自动配置（Automatic Configuration）",
+      "Bean Validation 参数校验"
+    ],
+    "answer": [
+      "B",
+      "C"
+    ]
   },
   {
     "id": "spring-4-written-5",
     "course": "spring",
     "group": 4,
     "number": 5,
-    "type": "written",
-    "prompt": "@SpringBootApplication 是组合注解，其中包含的注解有 -",
-    "explanation": "@SpringBootConfiguration\n@EnableAutoConfiguration\n@ComponentScan"
+    "type": "multi",
+    "prompt": "@SpringBootApplication 是组合注解，其中包含的注解有？",
+    "explanation": "@SpringBootConfiguration\n@EnableAutoConfiguration\n@ComponentScan",
+    "options": [
+      "@SpringBootConfiguration",
+      "@RestController",
+      "@EnableWebMvc",
+      "@EnableAutoConfiguration",
+      "@ComponentScan"
+    ],
+    "answer": [
+      "A",
+      "D",
+      "E"
+    ]
   },
   {
     "id": "spring-4-written-6",
@@ -7653,54 +7702,119 @@ window.studyQuestions = [
     "course": "spring",
     "group": 4,
     "number": 7,
-    "type": "written",
-    "prompt": "关于 Spring 与 Spring Boot 的关系，下列说法正确的是 -",
-    "explanation": "Spring Boot 简化 Spring 应用开发，提供开箱即用的体验"
+    "type": "choice",
+    "prompt": "关于 Spring 与 Spring Boot 的关系，下列说法正确的是？",
+    "explanation": "Spring Boot 简化 Spring 应用开发，提供开箱即用的体验",
+    "options": [
+      "Spring Boot 项目必须手动声明所有基础设施 Bean",
+      "Spring Boot 只能用于 Servlet Web 应用",
+      "Spring Boot 替代 Spring 容器和依赖注入机制",
+      "Spring Boot 简化 Spring 应用开发，提供开箱即用的体验"
+    ],
+    "answer": [
+      "D"
+    ]
   },
   {
     "id": "spring-4-written-8",
     "course": "spring",
     "group": 4,
     "number": 8,
-    "type": "written",
-    "prompt": "在 pom.xml 中引入 spring-boot-starter-web 后，自动进入项目的组件是 -",
-    "explanation": "Spring MVC、内嵌 Tomcat、Jackson"
+    "type": "choice",
+    "prompt": "在 pom.xml 中引入 spring-boot-starter-web 后，自动进入项目的组件是？",
+    "explanation": "Spring MVC、内嵌 Tomcat、Jackson",
+    "options": [
+      "Spring MVC、Jetty、Hibernate",
+      "Spring Data JPA、Hibernate、MySQL 驱动",
+      "Spring MVC、内嵌 Tomcat、Jackson",
+      "Spring Security、Tomcat、Thymeleaf"
+    ],
+    "answer": [
+      "C"
+    ]
   },
   {
     "id": "spring-4-written-9",
     "course": "spring",
     "group": 4,
     "number": 9,
-    "type": "written",
-    "prompt": "@SpringBootApplication 三合一注解中，负责『开启自动配置』的注解是 -",
-    "explanation": "@EnableAutoConfiguration"
+    "type": "choice",
+    "prompt": "@SpringBootApplication 三合一注解中，负责『开启自动配置』的注解是？",
+    "explanation": "@EnableAutoConfiguration",
+    "options": [
+      "@ConfigurationProperties",
+      "@EnableAutoConfiguration",
+      "@ComponentScan",
+      "@SpringBootConfiguration"
+    ],
+    "answer": [
+      "B"
+    ]
   },
   {
     "id": "spring-4-written-10",
     "course": "spring",
     "group": 4,
     "number": 10,
-    "type": "written",
-    "prompt": "相比传统 Spring 开发，Spring Boot 带来的改进包括 -",
-    "explanation": "启动依赖项（Starter）按功能组合常用库，免自行挑版本\n自动配置减少大量手动配置\n内嵌服务器，应用可打包为可执行 JAR 直接运行"
+    "type": "multi",
+    "prompt": "相比传统 Spring 开发，Spring Boot 带来的改进包括？",
+    "explanation": "启动依赖项（Starter）按功能组合常用库，免自行挑版本\n自动配置减少大量手动配置\n内嵌服务器，应用可打包为可执行 JAR 直接运行",
+    "options": [
+      "自动配置减少大量手动配置",
+      "要求每个项目手工配置外部 Servlet 容器",
+      "启动依赖项（Starter）按功能组合常用库，免自行挑版本",
+      "取消对 Java 配置类与条件注解的支持",
+      "内嵌服务器，应用可打包为可执行 JAR 直接运行"
+    ],
+    "answer": [
+      "A",
+      "C",
+      "E"
+    ]
   },
   {
     "id": "spring-4-written-11",
     "course": "spring",
     "group": 4,
     "number": 11,
-    "type": "written",
-    "prompt": "下列属于 Spring 构造型注解（可被组件扫描发现并注册为 Bean）的有 -",
-    "explanation": "@Component\n@Service\n@Repository\n@Controller"
+    "type": "multi",
+    "prompt": "下列属于 Spring 构造型注解（可被组件扫描发现并注册为 Bean）的有？",
+    "explanation": "@Component\n@Service\n@Repository\n@Controller",
+    "options": [
+      "@Controller",
+      "@Repository",
+      "@RequestMapping",
+      "@Autowired",
+      "@Service",
+      "@Component"
+    ],
+    "answer": [
+      "A",
+      "B",
+      "E",
+      "F"
+    ]
   },
   {
     "id": "spring-4-written-12",
     "course": "spring",
     "group": 4,
     "number": 12,
-    "type": "written",
-    "prompt": "关于 Spring Boot 自动配置的加载机制，正确的说法有 -",
-    "explanation": "@EnableAutoConfiguration 触发自动配置的加载\n候选的自动配置类清单列在 META-INF/spring/ 目录的 AutoConfiguration.imports 文件中\n@ConditionalOnMissingBean 等条件注解让用户自定义的 Bean 优先、自动配置兜底"
+    "type": "multi",
+    "prompt": "关于 Spring Boot 自动配置的加载机制，正确的说法有？",
+    "explanation": "@EnableAutoConfiguration 触发自动配置的加载\n候选的自动配置类清单列在 META-INF/spring/ 目录的 AutoConfiguration.imports 文件中\n@ConditionalOnMissingBean 等条件注解让用户自定义的 Bean 优先、自动配置兜底",
+    "options": [
+      "@ConditionalOnMissingBean 等条件注解让用户自定义的 Bean 优先、自动配置兜底",
+      "同类型的用户自定义 Bean 总会被自动配置替换",
+      "所有候选配置类都会无条件实例化",
+      "@EnableAutoConfiguration 触发自动配置的加载",
+      "候选的自动配置类清单列在 META-INF/spring/ 目录的 AutoConfiguration.imports 文件中"
+    ],
+    "answer": [
+      "A",
+      "D",
+      "E"
+    ]
   },
   {
     "id": "spring-4-judge-13",
@@ -7764,9 +7878,18 @@ window.studyQuestions = [
     "course": "spring",
     "group": 4,
     "number": 17,
-    "type": "written",
-    "prompt": "同一属性 server.port 既写在 application.properties 中，又在启动命令行以 --server.port=9090 传入。应用最终生效的值是 -",
-    "explanation": "命令行参数的值 9090"
+    "type": "choice",
+    "prompt": "同一属性 server.port 既写在 application.properties 中，又在启动命令行以 --server.port=9090 传入。应用最终生效的值是？",
+    "explanation": "命令行参数的值 9090",
+    "options": [
+      "application.properties 中配置的值",
+      "命令行参数的值 9090",
+      "应用因两处配置同名而拒绝启动",
+      "Tomcat 默认端口 8080"
+    ],
+    "answer": [
+      "B"
+    ]
   },
   {
     "id": "spring-4-written-18",
@@ -7782,18 +7905,36 @@ window.studyQuestions = [
     "course": "spring",
     "group": 4,
     "number": 19,
-    "type": "written",
-    "prompt": "移动端『修改昵称』接口在弱网环境下被重放，客户端连续发送 3 次完全相同的 PUT 请求。按 HTTP 方法语义，服务端资源的最终状态与只执行 1 次相比 -",
-    "explanation": "完全相同，资源的最终状态与只执行 1 次时一致"
+    "type": "choice",
+    "prompt": "移动端『修改昵称』接口在弱网环境下被重放，客户端连续发送 3 次完全相同的 PUT 请求。按 HTTP 方法语义，服务端资源的最终状态与只执行 1 次相比？",
+    "explanation": "完全相同，资源的最终状态与只执行 1 次时一致",
+    "options": [
+      "资源最终状态会因请求次数增加而不同",
+      "最终状态相当于连续执行三次累加更新",
+      "重复发送后服务端必须自动撤销第一次修改",
+      "完全相同，资源的最终状态与只执行 1 次时一致"
+    ],
+    "answer": [
+      "D"
+    ]
   },
   {
     "id": "spring-4-written-20",
     "course": "spring",
     "group": 4,
     "number": 20,
-    "type": "written",
-    "prompt": "项目有 20 个控制器类，希望任何控制器抛出 BusinessException 时都统一返回结构化 JSON 错误信息。正确的实现方式是 -",
-    "explanation": "标注 @ControllerAdvice 的类中写 @ExceptionHandler 方法"
+    "type": "choice",
+    "prompt": "项目有 20 个控制器类，希望任何控制器抛出 BusinessException 时都统一返回结构化 JSON 错误信息。正确的实现方式是？",
+    "explanation": "标注 @ControllerAdvice 的类中写 @ExceptionHandler 方法",
+    "options": [
+      "用 @RequestMapping 声明异常类型",
+      "每个控制器单独配置一个 ViewResolver",
+      "标注 @ControllerAdvice 的类中写 @ExceptionHandler 方法",
+      "在业务异常类上标注 @ResponseStatus 即可统一自定义 JSON 结构"
+    ],
+    "answer": [
+      "C"
+    ]
   },
   {
     "id": "spring-4-judge-21",
@@ -7825,45 +7966,93 @@ window.studyQuestions = [
     "course": "spring",
     "group": 4,
     "number": 23,
-    "type": "written",
-    "prompt": "POST 接口需要把请求体中的 JSON 自动反序列化为 Employee 对象参数，方法参数前应标注的注解是 -",
-    "explanation": "@RequestBody"
+    "type": "choice",
+    "prompt": "POST 接口需要把请求体中的 JSON 自动反序列化为 Employee 对象参数，方法参数前应标注的注解是？",
+    "explanation": "@RequestBody",
+    "options": [
+      "@PathVariable",
+      "@RequestHeader",
+      "@RequestParam",
+      "@RequestBody"
+    ],
+    "answer": [
+      "D"
+    ]
   },
   {
     "id": "spring-4-written-24",
     "course": "spring",
     "group": 4,
     "number": 24,
-    "type": "written",
-    "prompt": "按 REST 风格设计『查询员工列表』接口，正确的方式是 -",
-    "explanation": "GET /employees"
+    "type": "choice",
+    "prompt": "按 REST 风格设计『查询员工列表』接口，正确的方式是？",
+    "explanation": "GET /employees",
+    "options": [
+      "GET /employees",
+      "POST /employees/search",
+      "PUT /employees",
+      "DELETE /employees"
+    ],
+    "answer": [
+      "A"
+    ]
   },
   {
     "id": "spring-4-written-25",
     "course": "spring",
     "group": 4,
     "number": 25,
-    "type": "written",
-    "prompt": "Spring Boot 默认把应用的所有错误映射到哪个路径统一处理 -",
-    "explanation": "/error"
+    "type": "choice",
+    "prompt": "Spring Boot 默认把应用的所有错误映射到哪个路径统一处理？",
+    "explanation": "/error",
+    "options": [
+      "/status",
+      "/exception",
+      "/error",
+      "/actuator/health"
+    ],
+    "answer": [
+      "C"
+    ]
   },
   {
     "id": "spring-4-written-26",
     "course": "spring",
     "group": 4,
     "number": 26,
-    "type": "written",
-    "prompt": "Employee 实体新增了 email 字段但尚未赋值，把该实体对象返回给客户端时，JSON 响应中 email 字段的表现是 -",
-    "explanation": "序列化为 \"email\": null"
+    "type": "choice",
+    "prompt": "使用 Spring Boot 默认的 Jackson 配置，控制器返回的 Employee 对象有一个可序列化的 email 属性，值为 null。JSON 中该属性如何呈现？",
+    "explanation": "序列化为 \"email\": null",
+    "options": [
+      "默认省略 email 属性",
+      "序列化为 \"email\": null",
+      "序列化为 \"email\": \"null\"",
+      "序列化为 \"email\": \"\""
+    ],
+    "answer": [
+      "B"
+    ]
   },
   {
     "id": "spring-4-written-27",
     "course": "spring",
     "group": 4,
     "number": 27,
-    "type": "written",
-    "prompt": "RESTful API 设计惯例中，正确的做法有 -",
-    "explanation": "URI 用名词表示资源，动作交给 HTTP 方法\n过滤条件放在查询参数中，如 GET /employees?dept=dev\n删除资源使用 DELETE 方法，如 DELETE /employees/5"
+    "type": "multi",
+    "prompt": "RESTful API 设计惯例中，正确的做法有？",
+    "explanation": "URI 用名词表示资源，动作交给 HTTP 方法\n过滤条件放在查询参数中，如 GET /employees?dept=dev\n删除资源使用 DELETE 方法，如 DELETE /employees/5",
+    "options": [
+      "URI 用名词表示资源，动作交给 HTTP 方法",
+      "所有读操作使用 POST",
+      "删除资源使用 DELETE 方法，如 DELETE /employees/5",
+      "用 PUT /employees/5 执行删除",
+      "过滤条件放在查询参数中，如 GET /employees?dept=dev"
+    ],
+    "answer": [
+      "A",
+      "C",
+      "E"
+    ]
   },
   {
     "id": "spring-4-written-28",
@@ -7888,36 +8077,78 @@ window.studyQuestions = [
     "course": "spring",
     "group": 4,
     "number": 30,
-    "type": "written",
-    "prompt": "项目需要把服务器本地目录 /data/uploads 中的文件也作为静态资源对外提供访问。应配置的属性是 -",
-    "explanation": "spring.web.resources.static-locations"
+    "type": "choice",
+    "prompt": "项目需要把服务器本地目录 /data/uploads 中的文件也作为静态资源对外提供访问。应配置的属性是？",
+    "explanation": "spring.web.resources.static-locations",
+    "options": [
+      "spring.thymeleaf.prefix",
+      "spring.web.resources.static-locations",
+      "server.servlet.context-path",
+      "spring.mvc.static-path-pattern"
+    ],
+    "answer": [
+      "B"
+    ]
   },
   {
     "id": "spring-4-written-31",
     "course": "spring",
     "group": 4,
     "number": 31,
-    "type": "written",
-    "prompt": "控制器向模型放入属性 message，其值为 \"<b>促销通知</b>\"，模板使用 th:text=\"${message}\" 渲染该数据。页面最终显示的效果是 -",
-    "explanation": "原样显示 <b>促销通知</b> 字符，标签不生效"
+    "type": "choice",
+    "prompt": "控制器向模型放入属性 message，其值为 \"<b>促销通知</b>\"，模板使用 th:text=\"${message}\" 渲染该数据。页面最终显示的效果是？",
+    "explanation": "原样显示 <b>促销通知</b> 字符，标签不生效",
+    "options": [
+      "把促销通知渲染为粗体",
+      "因包含 HTML 字符串而报模板异常",
+      "丢弃标签及其包裹的文本",
+      "原样显示 <b>促销通知</b> 字符，标签不生效"
+    ],
+    "answer": [
+      "D"
+    ]
   },
   {
     "id": "spring-4-written-32",
     "course": "spring",
     "group": 4,
     "number": 32,
-    "type": "written",
-    "prompt": "Thymeleaf 五种标准表达式中，语法正确且真实存在的有 -",
-    "explanation": "${...} 变量表达式，取模型数据\n@{...} 链接表达式，生成带上下文路径的 URL\n#{...} 消息表达式，读取国际化消息"
+    "type": "multi",
+    "prompt": "Thymeleaf 五种标准表达式中，语法正确且真实存在的有？",
+    "explanation": "${...} 变量表达式，取模型数据\n@{...} 链接表达式，生成带上下文路径的 URL\n#{...} 消息表达式，读取国际化消息",
+    "options": [
+      "@{...} 用于读取国际化消息",
+      "#{...} 消息表达式，读取国际化消息",
+      "${...} 变量表达式，取模型数据",
+      "${...} 用于生成含上下文路径的 URL",
+      "@{...} 链接表达式，生成带上下文路径的 URL"
+    ],
+    "answer": [
+      "B",
+      "C",
+      "E"
+    ]
   },
   {
     "id": "spring-4-written-33",
     "course": "spring",
     "group": 4,
     "number": 33,
-    "type": "written",
-    "prompt": "未做任何自定义配置时，Spring Boot 静态资源默认映射位置包括 classpath 下的 -",
-    "explanation": "/static/\n/public/\n/META-INF/resources/"
+    "type": "multi",
+    "prompt": "以下哪些是 Spring Boot 默认的 classpath 静态资源位置？",
+    "explanation": "/static/\n/public/\n/META-INF/resources/",
+    "options": [
+      "/static/",
+      "/public/",
+      "/WEB-INF/views/",
+      "/META-INF/resources/",
+      "/templates/"
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ]
   },
   {
     "id": "spring-4-judge-34",
@@ -7940,18 +8171,39 @@ window.studyQuestions = [
     "course": "spring",
     "group": 4,
     "number": 35,
-    "type": "written",
-    "prompt": "Thymeleaf 模板中，希望某个提示元素仅在变量 isVip 为 true 时渲染显示，应使用的属性是 -",
-    "explanation": "th:if"
+    "type": "choice",
+    "prompt": "Thymeleaf 模板中，希望某个提示元素仅在变量 isVip 为 true 时渲染显示，应使用的属性是？",
+    "explanation": "th:if",
+    "options": [
+      "th:with",
+      "th:text",
+      "th:each",
+      "th:if"
+    ],
+    "answer": [
+      "D"
+    ]
   },
   {
     "id": "spring-4-written-36",
     "course": "spring",
     "group": 4,
     "number": 36,
-    "type": "written",
-    "prompt": "Thymeleaf 表达式与用途匹配正确的有 -",
-    "explanation": "${属性名}——从模型取数据渲染页面\n*{属性}——配合 th:object 取对象属性\n~{片段名}——引用可复用的模板片段"
+    "type": "multi",
+    "prompt": "Thymeleaf 表达式与用途匹配正确的有？",
+    "explanation": "${属性名}——从模型取数据渲染页面\n*{属性}——配合 th:object 取对象属性\n~{片段名}——引用可复用的模板片段",
+    "options": [
+      "@{路径}——读取国际化消息",
+      "*{属性}——配合 th:object 取对象属性",
+      "${属性名}——从模型取数据渲染页面",
+      "~{片段名}——引用可复用的模板片段",
+      "#{消息键}——引用模板片段"
+    ],
+    "answer": [
+      "B",
+      "C",
+      "D"
+    ]
   },
   {
     "id": "spring-4-judge-37",
@@ -7990,18 +8242,39 @@ window.studyQuestions = [
     "course": "spring",
     "group": 4,
     "number": 39,
-    "type": "written",
-    "prompt": "注册接口的 DTO 中 username 字段要求『非 null 且去除首尾空白后长度大于 0』，不允许纯空格的用户名。应选用的校验注解是 -",
-    "explanation": "@NotBlank"
+    "type": "choice",
+    "prompt": "注册接口的 DTO 中 username 字段要求『非 null 且去除首尾空白后长度大于 0』，不允许纯空格的用户名。应选用的校验注解是？",
+    "explanation": "@NotBlank",
+    "options": [
+      "@NotNull",
+      "@NotEmpty",
+      "@Email",
+      "@NotBlank"
+    ],
+    "answer": [
+      "D"
+    ]
   },
   {
     "id": "spring-4-written-40",
     "course": "spring",
     "group": 4,
     "number": 40,
-    "type": "written",
-    "prompt": "spring-boot-starter-validation（Hibernate Validator）提供的常用校验注解包括 -",
-    "explanation": "@NotBlank\n@Email\n@Size"
+    "type": "multi",
+    "prompt": "spring-boot-starter-validation（Hibernate Validator）提供的常用校验注解包括？",
+    "explanation": "@NotBlank\n@Email\n@Size",
+    "options": [
+      "@Column",
+      "@NotBlank",
+      "@RequestBody",
+      "@Email",
+      "@Size"
+    ],
+    "answer": [
+      "B",
+      "D",
+      "E"
+    ]
   },
   {
     "id": "spring-4-written-41",
@@ -8017,18 +8290,36 @@ window.studyQuestions = [
     "course": "spring",
     "group": 4,
     "number": 42,
-    "type": "written",
-    "prompt": "新建 Spring Boot 项目，添加 spring-boot-starter-data-jpa 与 MySQL 驱动，未做任何数据源定制。在 @SpringBootTest 测试类中注入 DataSource 并输出 getClass()，结果是 -",
-    "explanation": "com.zaxxer.hikari.HikariDataSource"
+    "type": "choice",
+    "prompt": "新建 Spring Boot 项目，添加 spring-boot-starter-data-jpa 与 MySQL 驱动，未做任何数据源定制。在 @SpringBootTest 测试类中注入 DataSource 并输出 getClass()，结果是？",
+    "explanation": "com.zaxxer.hikari.HikariDataSource",
+    "options": [
+      "org.apache.commons.dbcp2.BasicDataSource",
+      "org.springframework.jdbc.datasource.DriverManagerDataSource",
+      "com.zaxxer.hikari.HikariDataSource",
+      "org.apache.tomcat.jdbc.pool.DataSource"
+    ],
+    "answer": [
+      "C"
+    ]
   },
   {
     "id": "spring-4-written-43",
     "course": "spring",
     "group": 4,
     "number": 43,
-    "type": "written",
-    "prompt": "本地学习环境希望『表不存在时自动建表、实体新增字段后表结构跟着更新，且不丢失已有数据』。spring.jpa.hibernate.ddl-auto 应配置为 -",
-    "explanation": "update"
+    "type": "choice",
+    "prompt": "本地学习环境希望『表不存在时自动建表、实体新增字段后表结构跟着更新，且不丢失已有数据』。spring.jpa.hibernate.ddl-auto 应配置为？",
+    "explanation": "update",
+    "options": [
+      "validate",
+      "none",
+      "create-drop",
+      "update"
+    ],
+    "answer": [
+      "D"
+    ]
   },
   {
     "id": "spring-4-written-44",
@@ -8044,27 +8335,54 @@ window.studyQuestions = [
     "course": "spring",
     "group": 4,
     "number": 45,
-    "type": "written",
-    "prompt": "JPA、Hibernate、Spring Data JPA 三者的关系，正确的是 -",
-    "explanation": "JPA 是规范，Hibernate 是其最流行的实现，Spring Data JPA 是更高级的封装"
+    "type": "choice",
+    "prompt": "JPA、Hibernate、Spring Data JPA 三者的关系，正确的是？",
+    "explanation": "JPA 是规范，Hibernate 是其最流行的实现，Spring Data JPA 是更高级的封装",
+    "options": [
+      "JPA 是规范，Hibernate 是其最流行的实现，Spring Data JPA 是更高级的封装",
+      "Hibernate 是连接池，JPA 只负责数据库迁移",
+      "JPA 是 Hibernate 的一个 JDBC 扩展",
+      "Spring Data JPA 是规范，Hibernate 负责声明仓库接口"
+    ],
+    "answer": [
+      "A"
+    ]
   },
   {
     "id": "spring-4-written-46",
     "course": "spring",
     "group": 4,
     "number": 46,
-    "type": "written",
-    "prompt": "把 Java 类标记为 JPA 实体类、由 ORM 框架映射到数据库表，类上应标注的注解是 -",
-    "explanation": "@Entity"
+    "type": "choice",
+    "prompt": "把 Java 类标记为 JPA 实体类、由 ORM 框架映射到数据库表，类上应标注的注解是？",
+    "explanation": "@Entity",
+    "options": [
+      "@Entity",
+      "@MappedSuperclass",
+      "@Repository",
+      "@Table"
+    ],
+    "answer": [
+      "A"
+    ]
   },
   {
     "id": "spring-4-written-47",
     "course": "spring",
     "group": 4,
     "number": 47,
-    "type": "written",
-    "prompt": "应用需要连接本地 MySQL 数据库 shop。下列 spring.datasource 配置中，连接数据库必不可少的一组是 -",
-    "explanation": "url、username、password"
+    "type": "choice",
+    "prompt": "应用需要连接本地 MySQL 数据库 shop。下列 spring.datasource 配置中，连接数据库必不可少的一组是？",
+    "explanation": "url、username、password",
+    "options": [
+      "maximum-pool-size、minimum-idle、connection-timeout",
+      "ddl-auto、show-sql、database-platform",
+      "driver-class-name、type、initialization-mode",
+      "url、username、password"
+    ],
+    "answer": [
+      "D"
+    ]
   },
   {
     "id": "spring-4-written-48",
@@ -8080,36 +8398,77 @@ window.studyQuestions = [
     "course": "spring",
     "group": 4,
     "number": 49,
-    "type": "written",
-    "prompt": "Service 层代码 productRepository.findById(id).orElseThrow(() -> new ProductNotFoundException(id))。关于 findById 的返回类型与这种写法的设计意图，正确的是 -",
-    "explanation": "返回 Optional<Product> 包装对象"
+    "type": "choice",
+    "prompt": "Service 层代码 productRepository.findById(id).orElseThrow(() -> new ProductNotFoundException(id))。关于 findById 的返回类型与这种写法的设计意图，正确的是？",
+    "explanation": "返回 Optional<Product> 包装对象",
+    "options": [
+      "返回 boolean，调用方须再查询一次实体",
+      "返回 List<Product>，找不到时自动构造异常",
+      "返回 Optional<Product> 包装对象",
+      "返回 Product，找不到时固定抛出 JPA 异常"
+    ],
+    "answer": [
+      "C"
+    ]
   },
   {
     "id": "spring-4-written-50",
     "course": "spring",
     "group": 4,
     "number": 50,
-    "type": "written",
-    "prompt": "EmployeeRepository 需要一个查询：按 email 字段精确匹配且 salary 大于给定值。按方法名派生规则，正确的方法声明是 -",
-    "explanation": "findByEmailAndSalaryGreaterThan(String email, Double salary)"
+    "type": "choice",
+    "prompt": "EmployeeRepository 需要一个查询：按 email 字段精确匹配且 salary 大于给定值。按方法名派生规则，正确的方法声明是？",
+    "explanation": "findByEmailAndSalaryGreaterThan(String email, Double salary)",
+    "options": [
+      "findByEmailAndSalaryGreaterThan(String email, Double salary)",
+      "findByEmailAndSalaryLessThan(String email, Double salary)",
+      "findByEmailOrSalaryGreaterThan(String email, Double salary)",
+      "findByEmailContainingAndSalaryGreaterThan(String email, Double salary)"
+    ],
+    "answer": [
+      "A"
+    ]
   },
   {
     "id": "spring-4-written-51",
     "course": "spring",
     "group": 4,
     "number": 51,
-    "type": "written",
-    "prompt": "商品列表每页 10 条，前端传来的页码参数 pageNo=2 表示用户想看第 2 页。构造 PageRequest.of 时第一个参数应传 -",
-    "explanation": "1"
+    "type": "choice",
+    "prompt": "商品列表每页 10 条，前端传来的页码参数 pageNo=2 表示用户想看第 2 页。构造 PageRequest.of 时第一个参数应传？",
+    "explanation": "1",
+    "options": [
+      "0",
+      "2",
+      "10",
+      "1"
+    ],
+    "answer": [
+      "D"
+    ]
   },
   {
     "id": "spring-4-written-52",
     "course": "spring",
     "group": 4,
     "number": 52,
-    "type": "written",
-    "prompt": "自定义接口继承 JpaRepository 后即可获得全套 CRUD 能力。下列方法中属于继承链已声明、无需自己编写的是 -",
-    "explanation": "save(S entity)——新增记录或按主键更新已有记录\ndeleteById(ID id)——按主键删除对应记录\nfindAll()——返回全部记录的 List 集合\ncount()——返回记录总数"
+    "type": "multi",
+    "prompt": "自定义接口继承 JpaRepository 后即可获得全套 CRUD 能力。下列方法中属于继承链已声明、无需自己编写的是？",
+    "explanation": "save(S entity)——新增记录或按主键更新已有记录\ndeleteById(ID id)——按主键删除对应记录\nfindAll()——返回全部记录的 List 集合\ncount()——返回记录总数",
+    "options": [
+      "findAll()——返回全部记录的 List 集合",
+      "deleteByStatus(String status)——按状态删除记录",
+      "count()——返回记录总数",
+      "findByEmail(String email)——按邮箱查找记录",
+      "save(S entity)——新增记录或按主键更新已有记录",
+      "deleteById(ID id)——按主键删除对应记录"
+    ],
+    "answer": [
+      "A",
+      "C",
+      "E",
+      "F"
+    ]
   },
   {
     "id": "spring-4-judge-53",
@@ -8141,9 +8500,21 @@ window.studyQuestions = [
     "course": "spring",
     "group": 4,
     "number": 55,
-    "type": "written",
-    "prompt": "关于 Spring Data Repository 继承链，正确的说法有 -",
-    "explanation": "Repository 是没有任何方法的标识接口\nCrudRepository 声明了 save、findById、findAll 等 CRUD 方法\nJpaRepository 追加了 flush、saveAndFlush 等 JPA 专属方法"
+    "type": "multi",
+    "prompt": "关于 Spring Data Repository 继承链，正确的说法有？",
+    "explanation": "Repository 是没有任何方法的标识接口\nCrudRepository 声明了 save、findById、findAll 等 CRUD 方法\nJpaRepository 追加了 flush、saveAndFlush 等 JPA 专属方法",
+    "options": [
+      "CrudRepository 只提供分页方法",
+      "CrudRepository 声明了 save、findById、findAll 等 CRUD 方法",
+      "Repository 是没有任何方法的标识接口",
+      "JpaRepository 初始设计只用于执行原生 SQL",
+      "JpaRepository 追加了 flush、saveAndFlush 等 JPA 专属方法"
+    ],
+    "answer": [
+      "B",
+      "C",
+      "E"
+    ]
   },
   {
     "id": "spring-4-judge-56",
@@ -8182,36 +8553,81 @@ window.studyQuestions = [
     "course": "spring",
     "group": 4,
     "number": 58,
-    "type": "written",
-    "prompt": "关于 @Transactional 事务管理，正确的说法有 -",
-    "explanation": "事务边界应放在 Service 层的业务方法上\n传播行为 REQUIRES_NEW 表示总是新建事务并挂起当前已有事务"
+    "type": "multi",
+    "prompt": "关于 @Transactional 事务管理，正确的说法有？",
+    "explanation": "事务边界应放在 Service 层的业务方法上\n传播行为 REQUIRES_NEW 表示总是新建事务并挂起当前已有事务",
+    "options": [
+      "事务边界应放在 Service 层的业务方法上",
+      "标注在 private 方法上即可确保代理拦截自调用",
+      "REQUIRES_NEW 会直接加入外层事务",
+      "传播行为 REQUIRES_NEW 表示总是新建事务并挂起当前已有事务"
+    ],
+    "answer": [
+      "A",
+      "D"
+    ]
   },
   {
     "id": "spring-4-written-59",
     "course": "spring",
     "group": 4,
     "number": 59,
-    "type": "written",
-    "prompt": "同一个 Service 类中，方法 a() 直接调用本类带有 @Transactional 的方法 b()。运行后发现 b() 的事务没有生效，最可能的原因是 -",
-    "explanation": "同类自调用绕过了事务代理，注解不生效"
+    "type": "choice",
+    "prompt": "同一个 Service 类中，方法 a() 直接调用本类带有 @Transactional 的方法 b()。运行后发现 b() 的事务没有生效，最可能的原因是？",
+    "explanation": "同类自调用绕过了事务代理，注解不生效",
+    "options": [
+      "@Transactional 仅可用于静态方法",
+      "必须给 b() 同时标注 @Repository",
+      "b() 与 a() 使用同一个事务管理器，因此事务必然失效",
+      "同类自调用绕过了事务代理，注解不生效"
+    ],
+    "answer": [
+      "D"
+    ]
   },
   {
     "id": "spring-4-written-60",
     "course": "spring",
     "group": 4,
     "number": 60,
-    "type": "written",
-    "prompt": "关于 Spring 事务使用实践，正确的说法有 -",
-    "explanation": "多个写操作在同一业务方法中完成，方法标注 @Transactional 保证同成同败\n方法内部 try-catch 把异常吞掉不抛出，事务不会回滚\n方法没有标注 @Transactional 时，多次数据库写操作相互独立、失败不互相回滚"
+    "type": "multi",
+    "prompt": "关于 Spring 事务使用实践，正确的说法有？",
+    "explanation": "同一事务中的多个数据库写入可一起提交或回滚\n捕获异常后，若事务未被标记为回滚且没有其他回滚条件，事务仍可提交\n多个独立提交的写操作不会因后续一次写操作失败而一起回滚",
+    "options": [
+      "遇到 RuntimeException 时，默认仍提交事务",
+      "@Transactional 会自动将任意远程 HTTP 调用纳入数据库事务",
+      "捕获异常后，若事务未被标记为回滚且没有其他回滚条件，事务仍可提交",
+      "同一事务中的多个数据库写入可一起提交或回滚",
+      "多个独立提交的写操作不会因后续一次写操作失败而一起回滚"
+    ],
+    "answer": [
+      "C",
+      "D",
+      "E"
+    ]
   },
   {
     "id": "spring-4-written-61",
     "course": "spring",
     "group": 4,
     "number": 61,
-    "type": "written",
-    "prompt": "使用 Flyway 管理数据库版本化迁移，正确的实践有 -",
-    "explanation": "迁移脚本按 V<版本>__<描述>.sql 命名，版本与描述之间是双下划线\nflyway_schema_history 表记录已应用的迁移及其 checksum\n应用启动时 Flyway 自动检查并执行未应用的迁移，无需手工操作\n与 JPA 配合时推荐 spring.jpa.hibernate.ddl-auto=validate，表结构变更交给 Flyway"
+    "type": "multi",
+    "prompt": "使用 Flyway 管理数据库版本化迁移，正确的实践有？",
+    "explanation": "迁移脚本按 V<版本>__<描述>.sql 命名，版本与描述之间是双下划线\nflyway_schema_history 表记录已应用的迁移及其 checksum\n应用启动时 Flyway 自动检查并执行未应用的迁移，无需手工操作\n与 JPA 配合时推荐 spring.jpa.hibernate.ddl-auto=validate，表结构变更交给 Flyway",
+    "options": [
+      "flyway_schema_history 表记录已应用的迁移及其 checksum",
+      "应用启动时 Flyway 自动检查并执行未应用的迁移，无需手工操作",
+      "与 JPA 配合时推荐 spring.jpa.hibernate.ddl-auto=validate，表结构变更交给 Flyway",
+      "反复使用相同版本号给新增脚本命名",
+      "迁移脚本按 V<版本>__<描述>.sql 命名，版本与描述之间是双下划线",
+      "修改已执行的版本脚本可让 Flyway 直接覆盖历史 checksum"
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C",
+      "E"
+    ]
   },
   {
     "id": "spring-4-judge-62",
@@ -8234,9 +8650,18 @@ window.studyQuestions = [
     "course": "spring",
     "group": 4,
     "number": 63,
-    "type": "written",
-    "prompt": "MyBatis 项目中表列为 user_name、dept_id，实体属性为 userName、deptId，查询结果这些字段总是 null。能自动建立列名到属性映射的配置是 -",
-    "explanation": "mybatis.configuration.map-underscore-to-camel-case=true"
+    "type": "choice",
+    "prompt": "MyBatis 项目中表列为 user_name、dept_id，实体属性为 userName、deptId，查询结果这些字段总是 null。能自动建立列名到属性映射的配置是？",
+    "explanation": "mybatis.configuration.map-underscore-to-camel-case=true",
+    "options": [
+      "mybatis.configuration.cache-enabled=true",
+      "spring.jpa.hibernate.ddl-auto=update",
+      "spring.datasource.hikari.auto-commit=true",
+      "mybatis.configuration.map-underscore-to-camel-case=true"
+    ],
+    "answer": [
+      "D"
+    ]
   },
   {
     "id": "spring-4-judge-64",
@@ -8259,9 +8684,18 @@ window.studyQuestions = [
     "course": "spring",
     "group": 4,
     "number": 65,
-    "type": "written",
-    "prompt": "MyBatis 项目中定义了 EmployeeMapper 接口，但在 Service 中无法通过 @Autowired 注入使用。缺少的关键配置是 -",
-    "explanation": "在配置类或启动类上用 @MapperScan 指定 Mapper 接口所在包"
+    "type": "choice",
+    "prompt": "MyBatis 项目中定义了 EmployeeMapper 接口，但在 Service 中无法通过 @Autowired 注入使用。缺少的关键配置是？",
+    "explanation": "在配置类或启动类上用 @MapperScan 指定 Mapper 接口所在包",
+    "options": [
+      "给 EmployeeMapper 添加 @Entity",
+      "在配置类或启动类上用 @MapperScan 指定 Mapper 接口所在包",
+      "在 Service 上添加 @EnableJpaRepositories",
+      "扫描接口所在包的 @EntityScan"
+    ],
+    "answer": [
+      "B"
+    ]
   },
   {
     "id": "spring-4-judge-66",
@@ -8284,27 +8718,58 @@ window.studyQuestions = [
     "course": "spring",
     "group": 4,
     "number": 67,
-    "type": "written",
-    "prompt": "Spring 缓存注解与其行为匹配正确的是 -",
-    "explanation": "@Cacheable——命中缓存直接返回，方法体不执行；未命中才执行方法并存入结果\n@CacheEvict——方法执行后从缓存移除一条或全部条目"
+    "type": "multi",
+    "prompt": "Spring 缓存注解与其行为匹配正确的是？",
+    "explanation": "@Cacheable——命中缓存直接返回，方法体不执行；未命中才执行方法并存入结果\n@CacheEvict——方法执行后从缓存移除一条或全部条目",
+    "options": [
+      "@CacheEvict——只能写入新缓存条目",
+      "@CacheEvict——方法执行后从缓存移除一条或全部条目",
+      "@CachePut——命中时跳过方法执行",
+      "@Cacheable——命中缓存直接返回，方法体不执行；未命中才执行方法并存入结果"
+    ],
+    "answer": [
+      "B",
+      "D"
+    ]
   },
   {
     "id": "spring-4-written-68",
     "course": "spring",
     "group": 4,
     "number": 68,
-    "type": "written",
-    "prompt": "登录成功后，Controller 需要返回当前登录用户的用户名与角色（如 whoami 接口）。下列做法正确的是 -",
-    "explanation": "从 SecurityContextHolder 取当前用户"
+    "type": "choice",
+    "prompt": "登录成功后，Controller 需要返回当前登录用户的用户名与角色（如 whoami 接口）。下列做法正确的是？",
+    "explanation": "从 SecurityContextHolder 取当前用户",
+    "options": [
+      "从客户端提交的角色字段读取当前权限",
+      "从请求的 User-Agent 头推断用户名",
+      "从 SecurityContextHolder 取当前用户",
+      "从应用启动配置读取固定用户名"
+    ],
+    "answer": [
+      "C"
+    ]
   },
   {
     "id": "spring-4-written-69",
     "course": "spring",
     "group": 4,
     "number": 69,
-    "type": "written",
-    "prompt": "关于 Spring Security 的过滤器链（SecurityFilterChain），正确的说法有 -",
-    "explanation": "请求到达 Controller 之前，要先通过一组有序的安全过滤器\n过滤器链中包含登录、注销、授权、JWT 等不同职责的过滤器\n一个应用可以配置多条 SecurityFilterChain，由 FilterChainProxy 按路径规则选择"
+    "type": "multi",
+    "prompt": "关于 Spring Security 的过滤器链（SecurityFilterChain），正确的说法有？",
+    "explanation": "请求到达 Controller 之前，要先通过匹配到的安全过滤器链\n过滤器链可根据配置包含处理登录、注销、授权或 Bearer 令牌的过滤器\n可配置多条 SecurityFilterChain，由 FilterChainProxy 使用第一条匹配当前请求的链",
+    "options": [
+      "只有请求完成 Controller 调用后才进入安全过滤器链",
+      "可配置多条 SecurityFilterChain，由 FilterChainProxy 使用第一条匹配当前请求的链",
+      "每个请求必须依次通过应用配置的所有 SecurityFilterChain",
+      "过滤器链可根据配置包含处理登录、注销、授权或 Bearer 令牌的过滤器",
+      "请求到达 Controller 之前，要先通过匹配到的安全过滤器链"
+    ],
+    "answer": [
+      "B",
+      "D",
+      "E"
+    ]
   },
   {
     "id": "spring-4-written-70",
@@ -8345,36 +8810,78 @@ window.studyQuestions = [
     "course": "spring",
     "group": 4,
     "number": 73,
-    "type": "written",
-    "prompt": "『登录成功说明系统知道你是谁，但不代表你什么都能访问』。这句话前半句描述的安全概念是 -",
-    "explanation": "认证（Authentication）"
+    "type": "choice",
+    "prompt": "『登录成功说明系统知道你是谁，但不代表你什么都能访问』。这句话前半句描述的安全概念是？",
+    "explanation": "认证（Authentication）",
+    "options": [
+      "授权（Authorization）",
+      "会话过期（Session expiration）",
+      "认证（Authentication）",
+      "审计（Auditing）"
+    ],
+    "answer": [
+      "C"
+    ]
   },
   {
     "id": "spring-4-written-74",
     "course": "spring",
     "group": 4,
     "number": 74,
-    "type": "written",
-    "prompt": "数据库用户表中 password 字段的正确存储形式是 -",
-    "explanation": "BCrypt 等单向哈希后的值"
+    "type": "choice",
+    "prompt": "数据库用户表中 password 字段的正确存储形式是？",
+    "explanation": "BCrypt 等单向哈希后的值",
+    "options": [
+      "保存 Base64 编码值",
+      "BCrypt 等单向哈希后的值",
+      "保存普通 URL 编码值",
+      "直接保存明文密码"
+    ],
+    "answer": [
+      "B"
+    ]
   },
   {
     "id": "spring-4-written-75",
     "course": "spring",
     "group": 4,
     "number": 75,
-    "type": "written",
-    "prompt": "项目只引入 spring-boot-starter-security、未编写任何安全配置，启动后的默认行为包括 -",
-    "explanation": "全部端点立即要求认证\n自动生成登录页\n控制台打印随机生成的口令（用户名默认为 user）"
+    "type": "multi",
+    "prompt": "项目只引入 spring-boot-starter-security，使用默认 Servlet Web 安全配置。关于默认行为，哪些说法正确？",
+    "explanation": "应用的 HTTP 请求默认需要认证\n浏览器可以使用自动生成的登录页面\n未配置自定义用户时，默认用户名为 user，生成的密码会输出到日志",
+    "options": [
+      "必须先编写用户表查询才能启动应用",
+      "所有请求默认以管理员角色访问",
+      "应用的 HTTP 请求默认需要认证",
+      "浏览器可以使用自动生成的登录页面",
+      "未配置自定义用户时，默认用户名为 user，生成的密码会输出到日志"
+    ],
+    "answer": [
+      "C",
+      "D",
+      "E"
+    ]
   },
   {
     "id": "spring-4-written-76",
     "course": "spring",
     "group": 4,
     "number": 76,
-    "type": "written",
-    "prompt": "URL 级授权规则（authorizeHttpRequests）的正确用法有 -",
-    "explanation": "公开路径可用 permitAll() 放行\nanyRequest() 兜底规则放在最后\n路径匹配支持通配符，如 /api/** 匹配 api 下全部路径"
+    "type": "multi",
+    "prompt": "URL 级授权规则（authorizeHttpRequests）的正确用法有？",
+    "explanation": "公开路径可用 permitAll() 放行\nanyRequest() 兜底规则放在最后\n路径匹配支持通配符，如 /api/** 匹配 api 下全部路径",
+    "options": [
+      "把 anyRequest() 放在具体路径规则之前",
+      "anyRequest() 兜底规则放在最后",
+      "路径匹配支持通配符，如 /api/** 匹配 api 下全部路径",
+      "公开路径可用 permitAll() 放行",
+      "用 authenticated() 限定请求只允许 ADMIN 角色"
+    ],
+    "answer": [
+      "B",
+      "C",
+      "D"
+    ]
   },
   {
     "id": "spring-4-judge-77",
@@ -8422,18 +8929,37 @@ window.studyQuestions = [
     "course": "spring",
     "group": 4,
     "number": 80,
-    "type": "written",
-    "prompt": "教务系统希望学生『使用 Gitee 账号一键登录』，采用 OAuth2 委托授权。关于这种登录方式，正确的是 -",
-    "explanation": "教务系统把登录委托给 Gitee 身份提供商，密码由 Gitee 验证，教务系统全程不接触该密码"
+    "type": "choice",
+    "prompt": "教务系统希望学生『使用 Gitee 账号一键登录』，采用 OAuth2 委托授权。关于这种登录方式，正确的是？",
+    "explanation": "教务系统把登录委托给 Gitee 身份提供商，密码由 Gitee 验证，教务系统全程不接触该密码",
+    "options": [
+      "教务系统必须复制 Gitee 用户密码库",
+      "教务系统收集 Gitee 密码后代替用户登录",
+      "教务系统把登录委托给 Gitee 身份提供商，密码由 Gitee 验证，教务系统全程不接触该密码",
+      "登录时 Gitee 把用户密码返回给教务系统"
+    ],
+    "answer": [
+      "C"
+    ]
   },
   {
     "id": "spring-4-written-81",
     "course": "spring",
     "group": 4,
     "number": 81,
-    "type": "written",
-    "prompt": "关于 JWT 的结构与安全，正确的说法有 -",
-    "explanation": "JWT 由 Header、Payload、Signature 三段组成\nPayload 只是 Base64 编码而非加密，拿到令牌的人都能读出内容"
+    "type": "multi",
+    "prompt": "关于 JWT 的结构与安全，正确的说法有？",
+    "explanation": "常见的签名 JWT 由 Header、Payload、Signature 三段组成\n签名 JWT 的 Payload 使用 Base64URL 编码，读取它不需要解密",
+    "options": [
+      "JWT 不验签也可以确认签发者身份",
+      "常见的签名 JWT 由 Header、Payload、Signature 三段组成",
+      "签名 JWT 的 Payload 使用 Base64URL 编码，读取它不需要解密",
+      "签名的作用是加密 Payload"
+    ],
+    "answer": [
+      "B",
+      "C"
+    ]
   },
   {
     "id": "spring-4-written-82",
@@ -8449,27 +8975,60 @@ window.studyQuestions = [
     "course": "spring",
     "group": 4,
     "number": 83,
-    "type": "written",
-    "prompt": "RabbitMQ 应用中，生产者的代码从不直接向队列发送消息，而是调用 rabbitTemplate.convertAndSend(exchange, routingKey, event)。其中承担『按规则把消息路由到一个或多个队列』的组件是 -",
-    "explanation": "Exchange（交换机）"
+    "type": "choice",
+    "prompt": "RabbitMQ 应用中，生产者的代码从不直接向队列发送消息，而是调用 rabbitTemplate.convertAndSend(exchange, routingKey, event)。其中承担『按规则把消息路由到一个或多个队列』的组件是？",
+    "explanation": "Exchange（交换机）",
+    "options": [
+      "Producer（生产者）",
+      "Consumer（消费者）",
+      "Queue（队列）",
+      "Exchange（交换机）"
+    ],
+    "answer": [
+      "D"
+    ]
   },
   {
     "id": "spring-4-written-84",
     "course": "spring",
     "group": 4,
     "number": 84,
-    "type": "written",
-    "prompt": "关于 Kafka 的核心机制，正确的说法有 -",
-    "explanation": "分区内消息严格有序，跨分区不保证顺序\n消费者组内并行度上限等于分区数（每分区至多一个活跃消费者）\n需要保持顺序的事件（如同一订单的所有事件）应使用相同的分区键发送"
+    "type": "multi",
+    "prompt": "关于 Kafka 的核心机制，正确的说法有？",
+    "explanation": "分区内消息严格有序，跨分区不保证顺序\n消费者组内并行度上限等于分区数（每分区至多一个活跃消费者）\n需要保持顺序的事件（如同一订单的所有事件）应使用相同的分区键发送",
+    "options": [
+      "消费者组内并行度上限等于分区数（每分区至多一个活跃消费者）",
+      "同一个 Topic 所有分区天然共享一条严格有序的消息序列",
+      "相同消费者组允许同一分区被多个活跃消费者同时分担",
+      "需要保持顺序的事件（如同一订单的所有事件）应使用相同的分区键发送",
+      "分区内消息严格有序，跨分区不保证顺序"
+    ],
+    "answer": [
+      "A",
+      "D",
+      "E"
+    ]
   },
   {
     "id": "spring-4-written-85",
     "course": "spring",
     "group": 4,
     "number": 85,
-    "type": "written",
-    "prompt": "RabbitMQ 三种交换机与路由行为匹配正确的有 -",
-    "explanation": "Direct——binding key 与 routing key 精确匹配\nTopic——按通配符模式匹配 routing key，如 notification.email.*\nFanout——广播给所有绑定的队列，完全忽略 routing key"
+    "type": "multi",
+    "prompt": "RabbitMQ 三种交换机与路由行为匹配正确的有？",
+    "explanation": "Direct——binding key 与 routing key 精确匹配\nTopic——按通配符模式匹配 routing key，如 notification.email.*\nFanout——广播给所有绑定的队列，完全忽略 routing key",
+    "options": [
+      "Direct——binding key 与 routing key 精确匹配",
+      "Fanout——按 binding key 通配符匹配",
+      "Direct——忽略 routing key，广播所有绑定队列",
+      "Topic——按通配符模式匹配 routing key，如 notification.email.*",
+      "Fanout——广播给所有绑定的队列，完全忽略 routing key"
+    ],
+    "answer": [
+      "A",
+      "D",
+      "E"
+    ]
   },
   {
     "id": "spring-4-judge-86",
@@ -8492,27 +9051,60 @@ window.studyQuestions = [
     "course": "spring",
     "group": 4,
     "number": 87,
-    "type": "written",
-    "prompt": "订单系统需要把『订单已创建』事件同时通知库存、积分、通知三个服务。应选用的消息投递模型是 -",
-    "explanation": "Topic（发布订阅，投递给所有订阅者）"
+    "type": "choice",
+    "prompt": "订单系统需要把『订单已创建』事件同时通知库存、积分、通知三个服务。应选用的消息投递模型是？",
+    "explanation": "Topic（发布订阅，投递给所有订阅者）",
+    "options": [
+      "Queue（由多个消费者竞争处理同一份消息）",
+      "Request/Reply（发送方等待单个服务应答）",
+      "RPC（逐一同步调用各服务）",
+      "Topic（发布订阅，投递给所有订阅者）"
+    ],
+    "answer": [
+      "D"
+    ]
   },
   {
     "id": "spring-4-written-88",
     "course": "spring",
     "group": 4,
     "number": 88,
-    "type": "written",
-    "prompt": "关于 RabbitMQ 的消息可靠性机制，正确的说法有 -",
-    "explanation": "生产者侧可开启发布确认，broker 收到消息后回执确认\n队列与消息持久化后，broker 重启消息依然存在\n消费者处理成功后才 ack 确认，未确认的消息不会从队列移除"
+    "type": "multi",
+    "prompt": "关于 RabbitMQ 的消息可靠性机制，正确的说法有？",
+    "explanation": "生产者侧可开启发布确认，broker 收到消息后回执确认\n队列与消息持久化后，broker 重启消息依然存在\n消费者处理成功后才 ack 确认，未确认的消息不会从队列移除",
+    "options": [
+      "生产者侧可开启发布确认，broker 收到消息后回执确认",
+      "消费者提前 ack 后仍可依赖 broker 在处理失败时重新投递",
+      "消费者处理成功后才 ack 确认，未确认的消息不会从队列移除",
+      "队列与消息持久化后，broker 重启消息依然存在",
+      "消息持久化只需声明持久化队列，消息本身无需标记"
+    ],
+    "answer": [
+      "A",
+      "C",
+      "D"
+    ]
   },
   {
     "id": "spring-4-written-89",
     "course": "spring",
     "group": 4,
     "number": 89,
-    "type": "written",
-    "prompt": "关于 Kafka 的消费位移（Offset）与消费组，正确的说法有 -",
-    "explanation": "消费者组为每个分区记录消费位移，保存在 broker 内部的 __consumer_offsets 主题中\n新消费组首次接入时，由 auto-offset-reset 决定从最早还是最新记录开始消费\n组内成员变动会触发再均衡，期间该消费组暂停拉取消息"
+    "type": "multi",
+    "prompt": "关于 Kafka 的消费位移（Offset）与消费组，正确的说法有？",
+    "explanation": "向 Kafka 提交的消费组位移会保存在内部主题 __consumer_offsets\n没有可用位移时，auto.offset.reset 可以指定从最早或最新的可用位移开始\n组内成员变化可能触发分区重新分配",
+    "options": [
+      "消费位移保存在每个消费者本机且不与组内成员共享",
+      "组内成员变化可能触发分区重新分配",
+      "没有可用位移时，auto.offset.reset 可以指定从最早或最新的可用位移开始",
+      "auto-offset-reset 会覆盖已存在且有效的已提交位移",
+      "向 Kafka 提交的消费组位移会保存在内部主题 __consumer_offsets"
+    ],
+    "answer": [
+      "B",
+      "C",
+      "E"
+    ]
   },
   {
     "id": "spring-4-written-90",
@@ -8528,18 +9120,39 @@ window.studyQuestions = [
     "course": "spring",
     "group": 4,
     "number": 91,
-    "type": "written",
-    "prompt": "对 Controller 做 Web 层测试时使用 MockMvc 发起请求并断言响应。关于 MockMvc 的正确说法是 -",
-    "explanation": "请求不经网络、直接转换为 Controller 方法调用"
+    "type": "choice",
+    "prompt": "对 Controller 做 Web 层测试时使用 MockMvc 发起请求并断言响应。关于 MockMvc 的正确说法是？",
+    "explanation": "模拟 Servlet 请求，经过 Spring MVC 请求处理流程，无需启动真实 HTTP 服务",
+    "options": [
+      "必须监听真实 HTTP 端口才能运行",
+      "只模拟 JDBC 操作，无法检查响应状态",
+      "只验证 Service，无需加载 Spring MVC",
+      "模拟 Servlet 请求，经过 Spring MVC 请求处理流程，无需启动真实 HTTP 服务"
+    ],
+    "answer": [
+      "D"
+    ]
   },
   {
     "id": "spring-4-written-92",
     "course": "spring",
     "group": 4,
     "number": 92,
-    "type": "written",
-    "prompt": "关于 @WebMvcTest(EmpController.class) 切片测试，正确的说法有 -",
-    "explanation": "只加载 MVC 层相关组件，启动远快于 @SpringBootTest 全量上下文\nController 依赖的 Service 可用 @MockitoBean 注入 mock，实现业务层隔离\n可直接注入 MockMvc 对控制器发起请求并用 jsonPath 断言响应"
+    "type": "multi",
+    "prompt": "关于 @WebMvcTest(EmpController.class) 切片测试，正确的说法有？",
+    "explanation": "只加载 MVC 层相关组件，启动远快于 @SpringBootTest 全量上下文\nController 依赖的 Service 可用 @MockitoBean 注入 mock，实现业务层隔离\n可直接注入 MockMvc 对控制器发起请求并用 jsonPath 断言响应",
+    "options": [
+      "默认启动嵌入式服务器并监听真实端口",
+      "默认加载整个 JPA 和数据库访问层",
+      "可直接注入 MockMvc 对控制器发起请求并用 jsonPath 断言响应",
+      "只加载 MVC 层相关组件，启动远快于 @SpringBootTest 全量上下文",
+      "Controller 依赖的 Service 可用 @MockitoBean 注入 mock，实现业务层隔离"
+    ],
+    "answer": [
+      "C",
+      "D",
+      "E"
+    ]
   },
   {
     "id": "spring-4-judge-93",
@@ -8562,27 +9175,60 @@ window.studyQuestions = [
     "course": "spring",
     "group": 4,
     "number": 94,
-    "type": "written",
-    "prompt": "JUnit 5 测试方法推荐的 AAA 编写模式，按顺序分别是 -",
-    "explanation": "准备数据（Arrange）→ 调用被测方法（Act）→ 断言结果（Assert）"
+    "type": "choice",
+    "prompt": "JUnit 5 测试方法推荐的 AAA 编写模式，按顺序分别是？",
+    "explanation": "准备数据（Arrange）→ 调用被测方法（Act）→ 断言结果（Assert）",
+    "options": [
+      "断言结果 → 调用被测方法 → 准备数据",
+      "准备数据（Arrange）→ 调用被测方法（Act）→ 断言结果（Assert）",
+      "准备数据 → 断言结果 → 调用被测方法",
+      "调用被测方法 → 准备数据 → 断言结果"
+    ],
+    "answer": [
+      "B"
+    ]
   },
   {
     "id": "spring-4-written-95",
     "course": "spring",
     "group": 4,
     "number": 95,
-    "type": "written",
-    "prompt": "JUnit 5 生命周期注解与执行时机匹配正确的有 -",
-    "explanation": "@BeforeAll——所有测试方法前执行一次，且必须 static\n@BeforeEach——每个测试方法执行前各执行一次\n@AfterEach——每个测试方法执行后各执行一次"
+    "type": "multi",
+    "prompt": "采用 JUnit 5 默认的测试实例生命周期时，哪些注解与执行时机匹配正确？",
+    "explanation": "@BeforeAll——所有测试方法前执行一次，且必须 static\n@BeforeEach——每个测试方法执行前各执行一次\n@AfterEach——每个测试方法执行后各执行一次",
+    "options": [
+      "@BeforeEach——整个测试类只执行一次",
+      "@AfterAll——每个测试方法后执行一次",
+      "@BeforeEach——每个测试方法执行前各执行一次",
+      "@BeforeAll——所有测试方法前执行一次，且必须 static",
+      "@AfterEach——每个测试方法执行后各执行一次"
+    ],
+    "answer": [
+      "C",
+      "D",
+      "E"
+    ]
   },
   {
     "id": "spring-4-written-96",
     "course": "spring",
     "group": 4,
     "number": 96,
-    "type": "written",
-    "prompt": "Mockito 单元测试中，注解与作用匹配正确的有 -",
-    "explanation": "@Mock——创建协作者（如 Repository）的替身\n@InjectMocks——创建真实被测对象并把 mock 注入进去\n@ExtendWith(MockitoExtension.class)——启用 Mockito 注解处理"
+    "type": "multi",
+    "prompt": "Mockito 单元测试中，注解与作用匹配正确的有？",
+    "explanation": "@Mock——创建协作者（如 Repository）的替身\n@InjectMocks——创建真实被测对象并把 mock 注入进去\n@ExtendWith(MockitoExtension.class)——启用 Mockito 注解处理",
+    "options": [
+      "@InjectMocks——创建真实被测对象并把 mock 注入进去",
+      "@Mock——创建协作者（如 Repository）的替身",
+      "@ExtendWith(MockitoExtension.class)——启用 Mockito 注解处理",
+      "@Mock——创建实际连接数据库的 Repository",
+      "@InjectMocks——将被测对象中的所有方法自动替换为 mock"
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ]
   },
   {
     "id": "spring-4-judge-97",
@@ -8605,18 +9251,39 @@ window.studyQuestions = [
     "course": "spring",
     "group": 4,
     "number": 98,
-    "type": "written",
-    "prompt": "运维平台希望轮询探测服务状态，并在数据库连不上时得到整体不健康的结论。最直接满足该需求的端点是 -",
-    "explanation": "/actuator/health"
+    "type": "choice",
+    "prompt": "运维平台希望轮询探测服务状态，并在数据库连不上时得到整体不健康的结论。最直接满足该需求的端点是？",
+    "explanation": "/actuator/health",
+    "options": [
+      "/actuator/health",
+      "/actuator/metrics",
+      "/actuator/beans",
+      "/actuator/info"
+    ],
+    "answer": [
+      "A"
+    ]
   },
   {
     "id": "spring-4-written-99",
     "course": "spring",
     "group": 4,
     "number": 99,
-    "type": "written",
-    "prompt": "关于 Actuator 与 Spring AI，下列说法正确的有 -",
-    "explanation": "Actuator 管理端点默认统一前缀是/actuator\n自定义业务计数器通过注入 MeterRegistry 用 Counter.builder 注册，并在业务发生处 increment()\n生产环境 Actuator 端点应遵循最小暴露原则，只开放必需端点"
+    "type": "multi",
+    "prompt": "关于 Actuator 与 Spring AI，下列说法正确的有？",
+    "explanation": "Actuator 管理端点默认统一前缀是/actuator\n自定义业务计数器通过注入 MeterRegistry 用 Counter.builder 注册，并在业务发生处 increment()\n生产环境 Actuator 端点应遵循最小暴露原则，只开放必需端点",
+    "options": [
+      "生产环境 Actuator 端点应遵循最小暴露原则，只开放必需端点",
+      "MeterRegistry 只能读内置指标，不能添加自定义计数器",
+      "自定义业务计数器通过注入 MeterRegistry 用 Counter.builder 注册，并在业务发生处 increment()",
+      "应默认在公共网络暴露 /actuator/env",
+      "Actuator 管理端点默认统一前缀是/actuator"
+    ],
+    "answer": [
+      "A",
+      "C",
+      "E"
+    ]
   },
   {
     "id": "spring-4-written-100",
@@ -8632,18 +9299,37 @@ window.studyQuestions = [
     "course": "spring",
     "group": 4,
     "number": 101,
-    "type": "written",
-    "prompt": "要为 Spring Boot 应用添加健康检查、指标等生产运维端点，应引入的依赖是 -",
-    "explanation": "spring-boot-starter-actuator"
+    "type": "choice",
+    "prompt": "要为 Spring Boot 应用添加健康检查、指标等生产运维端点，应引入的依赖是？",
+    "explanation": "spring-boot-starter-actuator",
+    "options": [
+      "spring-boot-starter-actuator",
+      "spring-boot-starter-test",
+      "spring-boot-starter-validation",
+      "spring-boot-starter-cache"
+    ],
+    "answer": [
+      "A"
+    ]
   },
   {
     "id": "spring-4-written-102",
     "course": "spring",
     "group": 4,
     "number": 102,
-    "type": "written",
-    "prompt": "Actuator 常用端点与用途匹配正确的有 -",
-    "explanation": "/actuator/health——报告应用健康状态\n/actuator/env——环境属性，内容敏感需保护"
+    "type": "multi",
+    "prompt": "Actuator 常用端点与用途匹配正确的有？",
+    "explanation": "/actuator/health——报告应用健康状态\n/actuator/env——环境属性，内容敏感需保护",
+    "options": [
+      "/actuator/info——逐次输出所有请求的完整日志",
+      "/actuator/metrics——修改当前应用的环境变量",
+      "/actuator/health——报告应用健康状态",
+      "/actuator/env——环境属性，内容敏感需保护"
+    ],
+    "answer": [
+      "C",
+      "D"
+    ]
   },
   {
     "id": "spring-4-written-103",
@@ -8668,9 +9354,18 @@ window.studyQuestions = [
     "course": "spring",
     "group": 4,
     "number": 105,
-    "type": "written",
-    "prompt": "校园问答机器人被问『本校缓考申请的截止日期』这类内部制度问题时，一本正经地编造了答案。引入 RAG 的直接目的是 -",
-    "explanation": "先检索制度文档作为上下文交给模型，再生成回答"
+    "type": "choice",
+    "prompt": "校园问答机器人被问『本校缓考申请的截止日期』这类内部制度问题时，一本正经地编造了答案。引入 RAG 的直接目的是？",
+    "explanation": "先检索制度文档作为上下文交给模型，再生成回答",
+    "options": [
+      "先检索制度文档作为上下文交给模型，再生成回答",
+      "把学生的问题转换为统一格式后直接交给模型",
+      "提高生成温度以增加制度回答的多样性",
+      "延长对话上下文，仅使用以往聊天记录"
+    ],
+    "answer": [
+      "A"
+    ]
   },
   {
     "id": "spring-4-judge-106",
@@ -8693,17 +9388,40 @@ window.studyQuestions = [
     "course": "spring",
     "group": 4,
     "number": 107,
-    "type": "written",
-    "prompt": "某团队要在 Spring Boot 项目中集成大语言模型，实现智能客服问答功能，希望控制器代码不依赖任何厂商专属 SDK、换模型只改配置。最合适的技术选择是 -",
-    "explanation": "Spring AI——用 Spring 风格抽象集成 AI 模型"
+    "type": "choice",
+    "prompt": "某团队要在 Spring Boot 项目中集成大语言模型，实现智能客服问答功能，希望控制器代码不依赖任何厂商专属 SDK、换模型只改配置。最合适的技术选择是？",
+    "explanation": "Spring AI——用 Spring 风格抽象集成 AI 模型",
+    "options": [
+      "使用 Spring Data JPA 抽象模型调用",
+      "使用 Spring Cache 将模型切换变成缓存切换",
+      "在控制器中针对每家模型厂商分别调用专属 SDK",
+      "Spring AI——用 Spring 风格抽象集成 AI 模型"
+    ],
+    "answer": [
+      "D"
+    ]
   },
   {
     "id": "spring-4-written-108",
     "course": "spring",
     "group": 4,
     "number": 108,
-    "type": "written",
-    "prompt": "Spring AI 核心组件与职责匹配正确的有 -",
-    "explanation": "ChatClient——发送提示、接收模型响应的流式 API\nPromptTemplate——带 {变量} 占位的可复用提示词\n@Tool——把 Java 方法登记为模型可调用的工具\nVectorStore——向量存储与语义搜索，是 RAG 检索的基础"
+    "type": "multi",
+    "prompt": "Spring AI 核心组件与职责匹配正确的有？",
+    "explanation": "ChatClient——发送提示并接收模型响应，支持普通调用和流式输出\nPromptTemplate——带 {变量} 占位的可复用提示词\n@Tool——把 Java 方法登记为模型可调用的工具\nVectorStore——向量存储与语义搜索，是 RAG 检索的基础",
+    "options": [
+      "ChatClient——发送提示并接收模型响应，支持普通调用和流式输出",
+      "VectorStore——向量存储与语义搜索，是 RAG 检索的基础",
+      "PromptTemplate——带 {变量} 占位的可复用提示词",
+      "PromptTemplate——向量相似度检索",
+      "@Tool——把 Java 方法登记为模型可调用的工具",
+      "VectorStore——注册供模型调用的 Java 方法"
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C",
+      "E"
+    ]
   }
 ];
