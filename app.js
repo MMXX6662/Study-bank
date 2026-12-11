@@ -2,8 +2,8 @@ const host = document.querySelector("#app");
 const courses = window.studyCourses;
 const questions = courses.flatMap(course => course.loadQuestions?.() ?? []);
 const byId = new Map(questions.map(question => [question.id, question]));
-const types = { choice: "单项选择", judge: "判断题", written: "主观题" };
-const letters = "ABCD";
+const types = { choice: "单项选择", multi: "多项选择", judge: "判断题", written: "主观题" };
+const letters = "ABCDEF";
 const storageKey = "course-practice-progress-v1";
 let storageIssue = false;
 let records = {};
@@ -58,7 +58,7 @@ function openRoute() {
   route = fragment || "home";
   filters = { group: "", type: "", set: route === "review" ? "wrong" : "", search: "" };
   position = 0;
-  selection = "";
+  selection = [];
   revealed = false;
   draft = "";
   backupMessage = "";
@@ -105,7 +105,8 @@ function selectControl(key, label, options) {
 }
 
 function isCorrect(q) {
-  return q.answer.includes(selection);
+  if (q.type !== "multi") return q.answer.includes(selection[0]);
+  return selection.length === q.answer.length && q.answer.every(key => selection.includes(key));
 }
 
 function practice(course) {
@@ -130,12 +131,15 @@ function practice(course) {
   const row = records[q.id];
   const details = courses.find(item => item.id === q.course);
   const badge = details.name + " · " + details.groups[q.group - 1] + " · " + types[q.type] + " " + q.number;
-  const choice = q.options ? '<fieldset><legend class="visually-hidden">选一个答案</legend>' + q.options.map((option, i) => {
+  const multiple = q.type === "multi";
+  const inputType = multiple ? "checkbox" : "radio";
+  const legend = multiple ? "可选择多个答案，全部选对才计为正确" : "选一个答案";
+  const choice = q.options ? '<fieldset><legend' + (multiple ? "" : ' class="visually-hidden"') + '>' + legend + '</legend>' + q.options.map((option, i) => {
     const key = letters[i];
-    const state = revealed ? (q.answer.includes(key) ? " correct" : selection === key ? " incorrect" : "") : "";
-    return '<label class="option' + state + '"><input type="radio" name="answer" value="' + key + '"' +
-      (selection === key ? " checked" : "") + (revealed ? " disabled" : "") + '><span>' +
-      (q.type === "choice" ? "<b>" + key + ".</b> " : "") + escape(option) + "</span></label>";
+    const state = revealed ? (q.answer.includes(key) ? " correct" : selection.includes(key) ? " incorrect" : "") : "";
+    return '<label class="option' + state + '"><input type="' + inputType + '" name="answer" value="' + key + '"' +
+      (selection.includes(key) ? " checked" : "") + (revealed ? " disabled" : "") + '><span>' +
+      (q.type !== "judge" ? "<b>" + key + ".</b> " : "") + escape(option) + "</span></label>";
   }).join("") + "</fieldset>" :
     '<label for="draft" class="visually-hidden">作答草稿</label><textarea id="draft" rows="4" placeholder="可以在这里先写下你的思路">' + escape(draft) + "</textarea>";
   let feedback = "";
@@ -160,7 +164,7 @@ function practice(course) {
     escape(badge) + "</span>" + button(row?.favorite ? "已收藏" : "收藏", "favorite", "ghost") +
     '</div><h2 id="prompt" tabindex="-1" class="prompt">' + escape(q.prompt) + "</h2>" +
     choice + '<div class="actions">' + (revealed ? button("再答一次", "retry", "secondary") :
-      button(q.options ? "提交答案" : "查看参考解答", "submit", "", Boolean(q.options && !selection))) +
+      button(q.options ? "提交答案" : "查看参考解答", "submit", "", Boolean(q.options && !selection.length))) +
     "</div>" + feedback + '<div class="pager">' + button("上一题", "prev", "secondary", position === 0) +
     button("下一题", "next", "secondary", position === list.length - 1) + "</div></article>" + nav + "</div>";
 }
@@ -184,7 +188,7 @@ function render(focusSelector) {
 }
 
 function resetAnswer() {
-  selection = "";
+  selection = [];
   revealed = false;
   draft = "";
 }
@@ -219,8 +223,8 @@ function applyFilter(target) {
 host.addEventListener("change", async event => {
   const target = event.target;
   if (target.name === "answer") {
-    selection = target.value;
-    host.querySelector('[data-action="submit"]').disabled = false;
+    selection = Array.from(host.querySelectorAll('input[name="answer"]:checked'), input => input.value);
+    host.querySelector('[data-action="submit"]').disabled = !selection.length;
   }
   if (target.tagName === "SELECT" && target.dataset.filter) applyFilter(target);
   if (target.id !== "progress-file" || !target.files.length) return;
@@ -271,7 +275,7 @@ host.addEventListener("click", event => {
     }
     position = 0;
     resetAnswer();
-  } else if (action === "submit" && q && !revealed && (selection || !q.options)) {
+  } else if (action === "submit" && q && !revealed && (selection.length || !q.options)) {
     revealed = true;
     record(q.id, { status: !q.options || q.note ? "seen" : isCorrect(q) ? "correct" : "wrong" });
     focus = "#feedback";
@@ -287,5 +291,3 @@ host.addEventListener("click", event => {
 
 window.addEventListener("hashchange", openRoute);
 openRoute();
-
-
